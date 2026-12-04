@@ -165,8 +165,92 @@ a.rvt-button--cta {
 	}
 }
 
-rvt-link[type="action"][width="full"],
-rvt-link[type="action"][width="full"] a,
+rvt-link[type="action"][trait="stretch"],
+rvt-link[type="action"][trait="stretch"] a,
 a.rvt-button--cta.rvt-button--full-width {
 	width: 100%;
+}
+
+rvt-link[type="skip"] a,
+.rvt-skip-link {
+	background-color: var(--rvt-color-theme-background);
+	padding: var(--rvt-size-8);
+	position: fixed;
+	top: calc(var(--rvt-size-infinite) * -1);
+	z-index: var(--rvt-z-index-1000);
+
+	&:focus {
+		top: 0;
+	}
+}
+
+rvt-link[type="social"] a,
+.rvt-social-link {
+	align-items: center;
+	border: var(--rvt-size-1) solid currentColor;
+	color: var(--rvt-color-theme-accent);
+	display: flex;
+	height: var(--rvt-size-24);
+	justify-content: center;
+	width: var(--rvt-size-24);
+
+	&:hover {
+		color: var(--rvt-color-theme-accent-strong);
+	}
+
+	&::before {
+		--_size: var(--rvt-size-16);
+		--_scale: calc(var(--rvt-size-12) / var(--_size));
+		background-color: currentColor;
+		clip-path: path(var(--_icon, var(--rvt-icon-link)));
+		content: "";
+		display: block;
+		height: var(--_size);
+		position: absolute;
+		transform: scale(var(--_scale));
+		width: var(--_size);
+	}
+}
+
+rvt-link[type="social"] a[href^="mailto:"] {
+	--_icon: var(--rvt-icon-envelope);
+}
+
+rvt-link[type="social"] a[href^="https://bsky.app"],
+.rvt-social-link.rvt-social-link--bluesky {
+	--_icon: var(--rvt-icon-social-bluesky);
+}
+
+rvt-link[type="social"]
+	a:is([href^="https://www.facebook.com"], [href^="https://fb.me"]),
+.rvt-social-link.rvt-social-link--facebook {
+	--_icon: var(--rvt-icon-social-facebook);
+}
+
+rvt-link[type="social"]
+	a:is([href^="https://www.instagram.com"], [href^="https://instagr.am"]),
+.rvt-social-link.rvt-social-link--instagram {
+	--_icon: var(--rvt-icon-social-instagram);
+}
+
+rvt-link[type="social"]
+	a:is([href^="https://www.linkedin.com"], [href^="https://lnkd.in"]),
+.rvt-social-link.rvt-social-link--linkedin {
+	--_icon: var(--rvt-icon-social-linkedin);
+}
+
+rvt-link[type="social"]
+	a:is([href^="https://www.youtube.com"], [href^="https://youtu.be"]),
+.rvt-social-link.rvt-social-link--youtube {
+	--_icon: var(--rvt-icon-social-youtube);
+}
+
+rvt-link[type="social"]
+	a:is(
+		[href^="https://x.com"],
+		[href^="https://twitter.com"],
+		[href^="https://t.co"]
+	),
+.rvt-social-link.rvt-social-link--x {
+	--_icon: var(--rvt-icon-social-x);
 }
