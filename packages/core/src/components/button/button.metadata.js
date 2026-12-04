@@ -16,7 +16,7 @@ export const deprecatedClasses = [
 	},
 	{
 		class: "rvt-button--full-width",
-		replacement: `<rvt-button width="full">`,
+		replacement: `<rvt-button trait="stretch">`,
 	},
 	{
 		class: "rvt-button--link",
@@ -57,8 +57,9 @@ export const elements = {
 			tone: {
 				enum: ["normal", "strong", "subtle"],
 			},
-			width: {
-				enum: ["normal", "full"],
+			trait: {
+				enum: ["stretch"],
+				list: true,
 			},
 		},
 		flow: true,

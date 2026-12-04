@@ -124,8 +124,8 @@ rvt-button[tone="subtle"],
 	--_color-text-hover: var(--rvt-color-theme-background-inverse-strong);
 }
 
-rvt-button[width="full"],
-rvt-button[width="full"] :is(a, button),
+rvt-button[trait="stretch"],
+rvt-button[trait="stretch"] :is(a, button),
 .rvt-button--full-width:not(.rvt-button--cta) {
 	width: 100%;
 }

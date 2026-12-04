@@ -165,8 +165,8 @@ a.rvt-button--cta {
 	}
 }
 
-rvt-link[type="action"][width="full"],
-rvt-link[type="action"][width="full"] a,
+rvt-link[type="action"][trait="stretch"],
+rvt-link[type="action"][trait="stretch"] a,
 a.rvt-button--cta.rvt-button--full-width {
 	width: 100%;
 }
