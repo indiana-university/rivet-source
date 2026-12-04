@@ -1,5 +1,24 @@
 ---
 export const title = "Factoid";
+
+const links = [
+	{
+		label: "Bluesky",
+		url: "https://bsky.app/profile/iuastro.bsky.social",
+	},
+	{
+		label: "Facebook",
+		url: "https://www.facebook.com/IndianaUniversity",
+	},
+	{
+		label: "Instagram",
+		url: "https://www.instagram.com/iubloomington/",
+	},
+	{
+		label: "LinkedIn",
+		url: "https://www.linkedin.com/company/indiana-university/",
+	},
+];
 ---
 
 <div class="rvt-factoid">
@@ -31,26 +50,15 @@ export const title = "Factoid";
 		<div class="rvt-factoid__label">Social:</div>
 		<div class="rvt-factoid__content">
 			<ul class="rvt-flex rvt-flex-row rvt-wrap rvt-gap-xs rvt-list-plain">
-				<li>
-					<a class="rvt-social-link rvt-social-link--bluesky" href="#">
-						<rvt-sr-only>Bluesky</rvt-sr-only>
-					</a>
-				</li>
-				<li>
-					<a class="rvt-social-link rvt-social-link--facebook" href="#">
-						<rvt-sr-only>Facebook</rvt-sr-only>
-					</a>
-				</li>
-				<li>
-					<a class="rvt-social-link rvt-social-link--instagram" href="#">
-						<rvt-sr-only>Instagram</rvt-sr-only>
-					</a>
-				</li>
-				<li>
-					<a class="rvt-social-link rvt-social-link--linkedin" href="#">
-						<rvt-sr-only>LinkedIn</rvt-sr-only>
-					</a>
-				</li>
+				{links.map((link) => (
+					<li>
+						<rvt-link type="social">
+							<a href={link.url}>
+								<rvt-sr-only>{link.label}</rvt-sr-only>
+							</a>
+						</rvt-link>
+					</li>
+				))}
 			</ul>
 		</div>
 	</div>

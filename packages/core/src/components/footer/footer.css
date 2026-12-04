@@ -7,7 +7,7 @@
 	border-block-start: var(--rvt-border);
 	container-type: inline-size;
 
-	a:not(.rvt-social-link) {
+	a:not(rvt-link *):not(.rvt-social-link) {
 		color: var(--rvt-color-theme-text);
 		text-decoration: none;
 
