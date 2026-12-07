@@ -1,35 +1,51 @@
+---
+const links = [
+	{
+		label: "Email",
+		url: "mailto:newsroom@iu.edu",
+	},
+	{
+		label: "Bluesky",
+		url: "https://bsky.app/profile/iuastro.bsky.social",
+	},
+	{
+		label: "Facebook",
+		url: "https://www.facebook.com/IndianaUniversity",
+	},
+	{
+		label: "Instagram",
+		url: "https://www.instagram.com/iubloomington/",
+	},
+	{
+		label: "LinkedIn",
+		url: "https://www.linkedin.com/company/indiana-university/",
+	},
+	{
+		label: "YouTube",
+		url: "https://www.youtube.com/user/iu",
+	},
+	{
+		label: "X",
+		url: "https://x.com/IndianaUniv",
+	},
+	{
+		label: "News at IU",
+		url: "https://news.iu.edu",
+	},
+];
+---
+
 <div class="rvt-footer-social">
 	<h2 rvt-util="sr-only">Social media</h2>
 	<ul>
-		<li>
-			<a class="rvt-social-link rvt-social-link--bluesky" href="#">
-				<rvt-sr-only>Bluesky</rvt-sr-only>
-			</a>
-		</li>
-		<li>
-			<a class="rvt-social-link rvt-social-link--facebook" href="#">
-				<rvt-sr-only>Facebook</rvt-sr-only>
-			</a>
-		</li>
-		<li>
-			<a class="rvt-social-link rvt-social-link--instagram" href="#">
-				<rvt-sr-only>Instagram</rvt-sr-only>
-			</a>
-		</li>
-		<li>
-			<a class="rvt-social-link rvt-social-link--linkedin" href="#">
-				<rvt-sr-only>LinkedIn</rvt-sr-only>
-			</a>
-		</li>
-		<li>
-			<a class="rvt-social-link rvt-social-link--youtube" href="#">
-				<rvt-sr-only>YouTube</rvt-sr-only>
-			</a>
-		</li>
-		<li>
-			<a class="rvt-social-link rvt-social-link--x" href="#">
-				<rvt-sr-only>X</rvt-sr-only>
-			</a>
-		</li>
+		{links.map((link) => (
+			<li>
+				<rvt-link type="social">
+					<a href={link.url}>
+						<rvt-sr-only>{link.label}</rvt-sr-only>
+					</a>
+				</rvt-link>
+			</li>
+		))}
 	</ul>
 </div>

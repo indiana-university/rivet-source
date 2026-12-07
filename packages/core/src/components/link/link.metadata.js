@@ -12,6 +12,38 @@ export const deprecatedClasses = [
 		class: "rvt-cta--button",
 		replacement: `<rvt-link type="action" tone="strong">`,
 	},
+	{
+		class: "rvt-skip-link",
+		replacement: `<rvt-link type="skip">`,
+	},
+	{
+		class: "rvt-social-link",
+		replacement: `<rvt-link type="social">`,
+	},
+	{
+		class: "rvt-social-link--bluesky",
+		replacement: `<rvt-link type="social">`,
+	},
+	{
+		class: "rvt-social-link--facebook",
+		replacement: `<rvt-link type="social">`,
+	},
+	{
+		class: "rvt-social-link--instagram",
+		replacement: `<rvt-link type="social">`,
+	},
+	{
+		class: "rvt-social-link--linkedin",
+		replacement: `<rvt-link type="social">`,
+	},
+	{
+		class: "rvt-social-link--youtube",
+		replacement: `<rvt-link type="social">`,
+	},
+	{
+		class: "rvt-social-link--x",
+		replacement: `<rvt-link type="social">`,
+	},
 ];
 
 export const elements = {
@@ -23,11 +55,12 @@ export const elements = {
 			tone: {
 				enum: ["normal", "strong", "subtle"],
 			},
-			type: {
-				enum: ["action"],
+			trait: {
+				enum: ["stretch"],
+				list: true,
 			},
-			width: {
-				enum: ["normal", "full"],
+			type: {
+				enum: ["action", "skip", "social"],
 			},
 		},
 		flow: true,
