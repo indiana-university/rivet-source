@@ -51,7 +51,7 @@ Components should generally adhere to the following attribute framework.
 
 ### `intent`
 
-Use `intent` to specify the semantic meaning to convey. The values generally correspond to colors.
+Use `intent` to specify the semantic meaning to convey.
 
 Typical values:
 
@@ -91,7 +91,7 @@ Voice and tone are two distinct parts of content design.
 - Voice declares _what_ is said.
 - Tone declares _how_ it is said.
 
-Similarly, the HTML content itself is the "voice" and the use of color conveys the visual tone.
+Similarly, the HTML content itself is the "voice." Typography and color convey the visual tone.
 
 Typical values:
 
