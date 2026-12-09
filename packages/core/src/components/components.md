@@ -49,22 +49,36 @@ components/
 
 Components should generally adhere to the following attribute framework.
 
+### `intent`
+
+Use `intent` to specify the semantic meaning to convey. The values generally correspond to colors.
+
+Typical values:
+
+- `normal` (default)
+- `info`
+- `success`
+- `warning`
+- `danger`
+
 ### `size`
 
-Set the `size` of a component to change its scale. It generally follows t-shirt sizing, which corresponds to a particular height in a `4px` grid:
+Set the `size` of a component to change its scale. The values generally follow t-shirt sizing, which align with a `4px` grid.
 
-| Value | Height |
-| ----- | -----: |
-| `xxs` |  `4px` |
-| `xs`  |  `8px` |
-| `sm`  | `16px` |
-| `md`  | `24px` |
-| `lg`  | `32px` |
-| `xl`  | `40px` |
+Typical values:
+
+- `xxs`
+- `xs`
+- `sm`
+- `md`
+- `lg`
+- `xl`
 
 ### `spacing`
 
-Use the `spacing` attribute to adjust whitespace. For example, you can make it more compact to increase the information density for daily-used administration apps. Values typically are:
+Use the `spacing` attribute to adjust whitespace. For example, you can make it more compact to increase the information density for daily-used administration apps.
+
+Typical values:
 
 - `normal` (default)
 - `compact`
@@ -79,11 +93,11 @@ Voice and tone are two distinct parts of content design.
 
 Similarly, the HTML content itself is the "voice" and the use of color conveys the visual tone.
 
-Typically, there are three values for `tone`:
+Typical values:
 
-1. `normal` (default): Keep the content natural and neutral.
-2. `strong`: Emphasize this content.
-3. `subtle`: Deemphasize this content.
+- `normal` (default)
+- `strong`
+- `subtle`
 
 ### `trait`
 
@@ -141,7 +155,7 @@ Rather than this:
 
 ## Composition
 
-A component's HTML and CSS should be tightly coupled. This approach limits customization, but it provides more useful guardrails and streamlines the implementation.
+A component's HTML and CSS should be tightly coupled. This approach limits customization, but it provides useful guardrails and streamlines the implementation.
 
 The [BEM-style classes](https://www.getbem.com/) of Rivet 2 could be added to any element, which could result in an implementation that looks right but be less usable for certain users. The following is the documented way to implement pagination:
 
@@ -167,7 +181,7 @@ This markup could be used but is less usable:
 </div>
 ```
 
-Instead, the pagination component should be a list of links inside the `<rvt-pagination>` element. Additionally, the common pattern of `<span class="rvt-sr-only">` could be replaced with a more simple custom element.
+Instead, the pagination component should be a list of links inside the `<rvt-pagination>` element. Additionally, the common pattern of `<span class="rvt-sr-only">` should be replaced with a more simple custom element.
 
 ```html
 <rvt-pagination>
