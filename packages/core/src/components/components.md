@@ -1,10 +1,38 @@
 # Components
 
+A Rivet component is a custom element (`<rvt-*>`) that styles the native, semantic HTML placed inside it. The component does not replace native elements; it constrains them. The structure each component expects is defined in its `.metadata.js` file and enforced by the `@rivet-iu/cli` linter.
+
+## Migration status
+
+Rivet is migrating from v2 to v3. Only some components follow the architecture described in this document.
+
+A component has been migrated to v3 when it has:
+
+- a `<rvt-*>` custom element (for example, `<rvt-button>` instead of `<button class="rvt-button">`)
+- a `.metadata.js` file that defines its elements and attributes
+
+The `.metadata.js` file is the source of truth for a component's API. If this document and a metadata file disagree, follow the metadata file.
+
+### Deprecated v2 classes
+
+Each `.metadata.js` file can list `deprecatedClasses`. Each entry names a v2 class and, when one exists, its v3 `replacement`. The linter uses this list to flag v2 markup and suggest the v3 equivalent.
+
+```js
+export const deprecatedClasses = [
+	{
+		class: "rvt-button--full-width",
+		replacement: `<rvt-button trait="stretch">`,
+	},
+];
+```
+
+Do not mix v2 classes and v3 elements for the same component.
+
 ## Source code
 
 ### Folder structure
 
-Component folder names should match the HTML node name without the `rvt-` prefix. Component files should be prefixed with this same folder name. For example, for `<rvt-accordion>`:
+Each component folder is named after its HTML element, without the `rvt-` prefix. The files in the folder are named after the folder. For example, for `<rvt-accordion>`:
 
 ```
 components/
@@ -17,9 +45,13 @@ components/
 		accordion.test.js
 ```
 
+Not every component needs every file. For example, a component without behavior has no `.js` file. Some components still use `.scss` instead of `.css`.
+
 ### Astro files
 
-`.astro` files are used as inputs into the `@rivet-iu/sandbox` package, to run the sandbox development environment. Consider these as useful examples of how to declare and compose components.
+`.astro` files are inputs to the `@rivet-iu/sandbox` package, which runs the sandbox development environment. Treat them as working examples of how to declare and compose components.
+
+A component can have more than one `.astro` file to show variations. Name these `<component>-<variation>.astro` (for example, `table-striped.astro`).
 
 ### Markdown files
 
@@ -36,10 +68,20 @@ components/
 
 ### Metadata files
 
-`.metadata.js` files define the HTML API. It is used for:
+`.metadata.js` files define the HTML API. They are used for:
 
 - linting with the `@rivet-iu/cli` package
 - unit tests with `.test.js` files
+
+Metadata can describe:
+
+| Property              | Purpose                                              | Example                                                        |
+| --------------------- | ---------------------------------------------------- | -------------------------------------------------------------- |
+| `attributes`          | Allowed attributes and their values                  | `tone: { enum: ["normal", "strong", "subtle"] }`               |
+| `permittedContent`    | Which children are allowed                           | `<rvt-pagination>` permits one `<ul>`                          |
+| `requiredAncestors`   | Elements the component must be inside                | `<rvt-breadcrumbs>` must be inside `nav[aria-label]`           |
+| `requiredDescendants` | Rules about descendants                              | `<rvt-pagination>` allows at most one `a[aria-current="page"]` |
+| `allowed()`           | Custom rules, such as invalid attribute combinations | `<rvt-table>` disallows `trait="striped"` with `tone="subtle"` |
 
 ### Test files
 
@@ -47,7 +89,13 @@ components/
 
 ## Attributes
 
-Components should generally adhere to the following attribute framework.
+Components must use the following attributes when they fit the need. Before adding a new attribute, check whether the need maps to one of these.
+
+A component supports only the attributes and values listed in its `.metadata.js` file. The values below are typical but not exhaustive. A component may support only some of them or add its own.
+
+Omitting an attribute applies its default. Setting the default explicitly (for example, `tone="normal"`) is allowed.
+
+Attribute values are lowercase and kebab-case.
 
 ### `intent`
 
@@ -63,20 +111,21 @@ Typical values:
 
 ### `size`
 
-Set the `size` of a component to change its scale. The values generally follow t-shirt sizing, which align with a `4px` grid.
+Set the `size` of a component to change its scale. The values follow t-shirt sizing and align with a `4px` grid. Size names follow the CSS [`font-size` keywords](https://developer.mozilla.org/en-US/docs/Web/CSS/font-size#values) (`small`, not `sm`) so they are easy to read and familiar to web developers.
 
 Typical values:
 
-- `xxs`
-- `xs`
-- `sm`
-- `md`
-- `lg`
-- `xl`
+- `xx-small`
+- `x-small`
+- `small`
+- `medium`
+- `large`
+- `x-large`
+- `xx-large`
 
 ### `spacing`
 
-Use the `spacing` attribute to adjust whitespace. For example, you can make it more compact to increase the information density for daily-used administration apps.
+Use the `spacing` attribute to adjust whitespace. For example, use `compact` to increase the information density of administration apps people use every day.
 
 Typical values:
 
@@ -96,28 +145,38 @@ Similarly, the HTML content itself is the "voice." Typography and color convey t
 Typical values:
 
 - `normal` (default)
-- `strong`
-- `subtle`
+- `strong`: the primary emphasis, such as the main action on a page (`<rvt-button tone="strong">`)
+- `subtle`: reduced emphasis, such as a secondary or tertiary action
+
+`tone` changes visual emphasis only. To convey meaning such as success or danger, use `intent`.
 
 ### `trait`
 
 List boolean values in a single `trait` attribute rather than spreading them across multiple attributes. This keeps the API surface tidy.
 
+Traits are independent modifiers that can be combined. Separate multiple traits with spaces, as with the `class` attribute.
+
 For example, prefer this:
 
 ```html
 <rvt-button trait="stretch"></rvt-button>
+
+<rvt-table trait="cells striped"></rvt-table>
 ```
 
 Rather than this:
 
 ```html
 <rvt-button stretch></rvt-button>
+
+<rvt-table cells striped></rvt-table>
 ```
 
 ### `type`
 
-Declare major distinct look or behavior changes with the `type` attribute. This helps to consolidate components as a single family instead of spreading them across multiple components.
+Declare major, distinct changes in look or behavior with the `type` attribute. This keeps related variations in a single component family instead of spreading them across multiple components.
+
+Types are mutually exclusive: a component has only one `type` at a time. If two options can be combined, use `trait` instead.
 
 For example, prefer this:
 
@@ -139,60 +198,163 @@ Rather than this:
 <rvt-social-link></rvt-social-link>
 ```
 
+### Utility attributes
+
+Some features apply to native elements directly rather than through a custom element. These use an `rvt-*` attribute on the native element. For example, to visually hide a focusable link while keeping it available to screen readers:
+
+```html
+<a href="/account" rvt-util="sr-only">Account</a>
+```
+
+Use a utility attribute when the feature must stay on the native element, such as an interactive element that needs to receive focus. Otherwise, prefer a custom element:
+
+```html
+<rvt-sr-only>Page</rvt-sr-only>
+```
+
 ## Semantics
 
 Wherever possible, use [HTML elements that have implicit ARIA roles](https://www.w3.org/TR/html-aria/#docconformance) ("semantic HTML") rather than pairing generic elements with the `role` attribute. For example, do this:
 
 ```html
 <nav></nav>
+
+<button type="button">Save</button>
 ```
 
 Rather than this:
 
 ```html
 <div role="navigation"></div>
+
+<div role="button" tabindex="0">Save</div>
 ```
+
+Do not add a `role` attribute to an `<rvt-*>` element. The native elements inside it provide the semantics.
 
 ## Composition
 
-A component's HTML and CSS should be tightly coupled. This approach limits customization, but it provides useful guardrails and streamlines the implementation.
+A component's HTML and CSS should be tightly coupled. The `<rvt-*>` element provides the styling, and the native HTML inside it provides the semantics. This approach limits customization, but it provides useful guardrails and streamlines the implementation.
 
-The [BEM-style classes](https://www.getbem.com/) of Rivet 2 could be added to any element, which could result in an implementation that looks right but be less usable for certain users. The following is the documented way to implement pagination:
+For example, do this:
 
 ```html
-<ul class="rvt-pagination">
-	<li class="rvt-pagination__item">
-		<a href="?page=1">
-			<span class="rvt-sr-only">Page</span>
-			1
-	</li>
-</ul>
+<nav aria-label="Pagination">
+	<rvt-pagination>
+		<ul>
+			<li>
+				<a href="?page=1" rel="prev">
+					<rvt-sr-only>Previous page</rvt-sr-only>
+				</a>
+			</li>
+			<li>
+				<a href="?page=1"> <rvt-sr-only>Page</rvt-sr-only> 1 </a>
+			</li>
+			<li>
+				<a aria-current="page" href="?page=2">
+					<rvt-sr-only>Page</rvt-sr-only> 2
+				</a>
+			</li>
+			<li>
+				<a href="?page=3" rel="next">
+					<rvt-sr-only>Next page</rvt-sr-only>
+				</a>
+			</li>
+		</ul>
+	</rvt-pagination>
+</nav>
 ```
 
-This markup could be used but is less usable:
+Rather than this Rivet v2 markup:
 
 ```html
-<div class="rvt-pagination">
-	<div class="rvt-pagination__item">
-		<a href="?page=1">
-			<span class="rvt-sr-only">Page</span>
-			1
+<nav aria-label="Pagination" role="navigation">
+	<ul class="rvt-pagination">
+		<li class="rvt-pagination__item">
+			<a href="?page=1" aria-label="Go to previous page">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="16"
+					height="16"
+					fill="currentColor"
+					viewBox="0 0 16 16"
+				>
+					<path
+						d="M9.737.854 3.69 8l6.047 7.146 1.526-1.292L6.31 8l4.953-5.854L9.737.854Z"
+					/>
+				</svg>
+			</a>
+		</li>
+		<li class="rvt-pagination__item">
+			<a href="?page=1" aria-label="Page 1">1</a>
+		</li>
+		<li class="rvt-pagination__item">
+			<a href="?page=2" aria-label="Page 2" aria-current="page">2</a>
+		</li>
+		<li class="rvt-pagination__item">
+			<a href="?page=3" aria-label="Page 3">3</a>
+		</li>
+		<li class="rvt-pagination__item">
+			<a href="?page=3" aria-label="Go to next page">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="16"
+					height="16"
+					fill="currentColor"
+					viewBox="0 0 16 16"
+				>
+					<path
+						d="M6.263 15.146 12.31 8 6.263.854 4.737 2.146 9.69 8l-4.953 5.854 1.526 1.292Z"
+					/>
+				</svg>
+			</a>
+		</li>
+	</ul>
+</nav>
+```
+
+## Why v3 is class-less
+
+Rivet v2 is built on [BEM-style classes](https://www.getbem.com/), such as `rvt-pagination` and `rvt-pagination__item`. v3 moves away from classes toward custom elements that style the native HTML inside them.
+
+Classes can be added to any element, so they cannot guarantee the right structure. For example, nothing prevented the following v2 markup, which looks the same as the documented pagination markup above but loses the list semantics that tell screen reader users how many pages there are:
+
+```html
+<div aria-label="Pagination" role="navigation">
+	<div class="rvt-pagination">
+		<div class="rvt-pagination__item">
+			<a href="?page=1">
+				<span class="rvt-sr-only">Page</span>
+				1
+			</a>
+		</div>
 	</div>
 </div>
 ```
 
-Instead, the pagination component should be a list of links inside the `<rvt-pagination>` element. Additionally, the common pattern of `<span class="rvt-sr-only">` should be replaced with a more simple custom element.
+In v3, the styling only applies to the expected structure, and the linter verifies it: `<rvt-pagination>` must be inside a labeled `<nav>`, contain a `<ul>`, and mark at most one link with `aria-current="page"`. The `<span class="rvt-sr-only">` pattern is also replaced with the simpler `<rvt-sr-only>` element.
 
-```html
-<rvt-pagination>
-	<ul>
-		<li>
-			<a href="?page=1">
-				<rvt-sr-only>Page</rvt-sr-only>
-				1
-		</li>
-	</ul>
-</rvt-pagination>
-```
+v3 relies on native attributes to simplify styling. For example, the [`rel` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel) in the pagination component describes how each link relates to the current page. Because the relationship is in the markup, the component displays the correct icon automatically, so you no longer paste inline SVGs:
 
-The outcome results in nesting of more HTML elements, but the markup is cleaner, making it easier to read and understand.
+| `rel` value | Icon             |
+| ----------- | ---------------- |
+| `first`     | `chevrons-left`  |
+| `prev`      | `chevron-left`   |
+| `next`      | `chevron-right`  |
+| `last`      | `chevrons-right` |
+
+The linter flags any `<svg>` inside `<rvt-pagination>` and suggests the matching `rel` value instead.
+
+Because v3 components do not use classes, any class in v3 markup is custom: it belongs to your project, not to Rivet. This makes it easy to tell what Rivet provides from what your team added. `rvt-*` elements and attributes are Rivet, and classes are yours.
+
+During the migration, an `rvt-*` class is a v2 leftover, and the linter flags it with its v3 replacement.
+
+## Checklist for a new or migrated component
+
+1. Create a folder named after the element, without the `rvt-` prefix.
+2. Write the `.metadata.js` file: elements, attributes, permitted content, and required ancestors and descendants.
+3. Add any v2 classes the component replaces to `deprecatedClasses`, with a `replacement` where one exists.
+4. Use the shared attributes (`intent`, `size`, `spacing`, `tone`, `trait`, `type`) before adding new ones.
+5. Write `.test.js` cases for valid and invalid markup.
+6. Add `.astro` examples for the sandbox.
+7. Write the `.md` file.
