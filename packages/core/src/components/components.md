@@ -83,6 +83,8 @@ Metadata can describe:
 | `requiredDescendants` | Rules about descendants                              | `<rvt-pagination>` allows at most one `a[aria-current="page"]` |
 | `allowed()`           | Custom rules, such as invalid attribute combinations | `<rvt-table>` disallows `trait="striped"` with `tone="subtle"` |
 
+Rivet enforces this API with [HTML-validate](https://html-validate.org).
+
 ### Test files
 
 `.test.js` files test HTML samples against the metadata to make sure it works as expected.
