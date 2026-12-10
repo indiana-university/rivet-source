@@ -116,7 +116,7 @@ Typical values:
 - `xx-small`
 - `x-small`
 - `small`
-- `medium` (default)
+- `medium`
 - `large`
 - `x-large`
 - `xx-large`
@@ -306,6 +306,40 @@ Rather than this Rivet v2 markup:
 </nav>
 ```
 
+## Slots
+
+Some parts of a component cannot be identified by their semantics alone. For example, the month, day, and year of a calendar tile are all short pieces of text with no matching HTML element. Give these parts an `rvt-slot` attribute that names their role in the component.
+
+For example, do this:
+
+```html
+<rvt-cal>
+	<span rvt-slot="month">Nov</span>
+	<span rvt-slot="day">30</span>
+	<span rvt-slot="year">2026</span>
+</rvt-cal>
+```
+
+Rather than this Rivet v2 markup:
+
+```html
+<div class="rvt-cal">
+	<span class="rvt-cal__month">Nov</span>
+	<span class="rvt-cal__day">30</span>
+	<span class="rvt-cal__year">2026</span>
+</div>
+```
+
+Follow these rules when using slots:
+
+- Use semantics first. Use `rvt-slot` only when no native element or attribute identifies the part, the way `rel` identifies previous and next links in pagination.
+- Put `rvt-slot` on whichever element fits the content. For short text, use `<span>`.
+- `rvt-slot` can be on any descendant of the component, not only a direct child.
+- Name slots for what the content is, not how it looks (`month`, not `large-text`). Slot names are lowercase and kebab-case.
+- Each component's `.metadata.js` file lists the slot names it supports. The linter flags any other names.
+
+**Note:** `rvt-slot` may be replaced with the native [`slot` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/slot) before v3 reaches beta.
+
 ## Why v3 is class-less
 
 Rivet v2 is built on [BEM-style CSS classes](https://www.getbem.com/), such as `rvt-pagination` and `rvt-pagination__item`. v3 moves away from classes toward custom elements that style the native HTML inside them.
@@ -352,8 +386,9 @@ Because v3 components do not use classes, this makes it easy to tell what Rivet 
 1. Create a folder named after the element, without the `rvt-` prefix.
 2. Write the `.metadata.js` file: elements, attributes, permitted content, and required ancestors and descendants.
 3. Use semantic HTML inside the element. Do not add a `role` to the `<rvt-*>` element.
-4. Add any v2 classes the component replaces to `deprecatedClasses`, with a `replacement` where one exists.
-5. Use the shared attributes (`intent`, `size`, `spacing`, `tone`, `trait`, `type`) before adding new ones.
-6. Write `.test.js` cases for valid and invalid markup.
-7. Add `.astro` examples for the sandbox.
-8. Write the `.md` file.
+4. Add `rvt-slot` to parts that semantics cannot identify, and list the slot names in the metadata.
+5. Add any v2 classes the component replaces to `deprecatedClasses`, with a `replacement` where one exists.
+6. Use the shared attributes (`intent`, `size`, `spacing`, `tone`, `trait`, `type`) before adding new ones.
+7. Write `.test.js` cases for valid and invalid markup.
+8. Add `.astro` examples for the sandbox.
+9. Write the `.md` file.
