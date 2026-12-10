@@ -17,12 +17,13 @@ rvt-badge,
 	padding: var(--rvt-size-1) var(--rvt-size-12);
 	text-decoration: none;
 	white-space: nowrap;
+
+	& strong {
+		font-weight: inherit;
+	}
 }
 
-/*
- * Normal tone: light fill with a matching border. The default, and the
- * behavior the deprecated <span class="rvt-badge"> spelling had.
- */
+/* Normal tone */
 
 rvt-badge,
 rvt-badge[tone="normal"],
@@ -31,28 +32,28 @@ span.rvt-badge {
 	--_color-border: var(--rvt-color-brand-light);
 	--_color-text: var(--rvt-color-brand-main);
 
-	&[theme="info"],
+	&[intent="info"],
 	&.rvt-badge--info {
 		--_color-background: var(--rvt-color-info-background);
 		--_color-border: var(--rvt-color-info-border);
 		--_color-text: var(--rvt-color-info-main);
 	}
 
-	&[theme="success"],
+	&[intent="success"],
 	&.rvt-badge--success {
 		--_color-background: var(--rvt-color-success-background);
 		--_color-border: var(--rvt-color-success-border);
 		--_color-text: var(--rvt-color-success-main);
 	}
 
-	&[theme="warning"],
+	&[intent="warning"],
 	&.rvt-badge--warning {
 		--_color-background: var(--rvt-color-warning-background);
 		--_color-border: var(--rvt-color-warning-border);
 		--_color-text: var(--rvt-color-base-main);
 	}
 
-	&[theme="danger"],
+	&[intent="danger"],
 	&.rvt-badge--danger {
 		--_color-background: var(--rvt-color-danger-background);
 		--_color-border: var(--rvt-color-danger-border);
@@ -60,17 +61,7 @@ span.rvt-badge {
 	}
 }
 
-/*
- * Strong tone: solid fill, no border. The behavior the deprecated
- * <strong class="rvt-badge"> spelling had.
- *
- * Each theme below restates all three colors, including the transparent
- * border. Do not fold the border back into the block above: <span> and
- * <strong> were separate tags and could never both match, but <rvt-badge>
- * matches the normal-tone rules too, and rvt-badge[theme="info"] (0,2,1)
- * outranks rvt-badge[tone="strong"] (0,1,1). Without the restatement a
- * strong badge keeps its theme border.
- */
+/* Strong tone */
 
 rvt-badge[tone="strong"],
 strong.rvt-badge {
@@ -78,28 +69,28 @@ strong.rvt-badge {
 	--_color-border: transparent;
 	--_color-text: var(--rvt-color-base-ultra-light);
 
-	&[theme="info"],
+	&[intent="info"],
 	&.rvt-badge--info {
 		--_color-background: var(--rvt-color-info-main);
 		--_color-border: transparent;
 		--_color-text: var(--rvt-color-base-ultra-light);
 	}
 
-	&[theme="success"],
+	&[intent="success"],
 	&.rvt-badge--success {
 		--_color-background: var(--rvt-color-success-main);
 		--_color-border: transparent;
 		--_color-text: var(--rvt-color-base-ultra-light);
 	}
 
-	&[theme="warning"],
+	&[intent="warning"],
 	&.rvt-badge--warning {
 		--_color-background: var(--rvt-color-warning-main);
 		--_color-border: transparent;
 		--_color-text: var(--rvt-color-base-main);
 	}
 
-	&[theme="danger"],
+	&[intent="danger"],
 	&.rvt-badge--danger {
 		--_color-background: var(--rvt-color-danger-main);
 		--_color-border: transparent;

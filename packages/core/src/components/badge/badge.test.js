@@ -5,24 +5,26 @@
 
 import { expect, test } from "vitest";
 import "html-validate/vitest";
-import { deprecatedClasses, themes, tones } from "./badge.metadata.js";
+import { deprecatedClasses, intents, tones } from "./badge.metadata.js";
 
 test("attributes", async () => {
-	for (const theme of themes) {
-		await expect(`<rvt-badge theme="${theme}">New</rvt-badge>`).toBeValid();
+	for (const intent of intents) {
+		await expect(`<rvt-badge intent="${intent}">New</rvt-badge>`).toBeValid();
 	}
 	for (const tone of tones) {
 		await expect(`<rvt-badge tone="${tone}">New</rvt-badge>`).toBeValid();
 	}
-	for (const theme of themes) {
+	for (const intent of intents) {
 		for (const tone of tones) {
 			await expect(
-				`<rvt-badge theme="${theme}" tone="${tone}">New</rvt-badge>`,
+				`<rvt-badge intent="${intent}" tone="${tone}">New</rvt-badge>`,
 			).toBeValid();
 		}
 	}
-	await expect(`<rvt-badge theme="brand">New</rvt-badge>`).toBeInvalid();
-	await expect(`<rvt-badge theme="info success">New</rvt-badge>`).toBeInvalid();
+	await expect(`<rvt-badge intent="brand">New</rvt-badge>`).toBeInvalid();
+	await expect(
+		`<rvt-badge intent="info success">New</rvt-badge>`,
+	).toBeInvalid();
 	await expect(`<rvt-badge tone="subtle">New</rvt-badge>`).toBeInvalid();
 	await expect(`<rvt-badge tone="normal strong">New</rvt-badge>`).toBeInvalid();
 });
