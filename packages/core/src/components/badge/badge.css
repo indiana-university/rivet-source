@@ -3,73 +3,97 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+rvt-badge,
 :is(span, strong).rvt-badge {
 	align-items: center;
-	background-color: var(--color-background);
-	border: var(--rvt-size-1) solid var(--color-border);
+	background-color: var(--_color-background);
+	border: var(--rvt-size-1) solid var(--_color-border);
 	border-radius: var(--rvt-border-radius-circle);
 	box-shadow: 0 0 0 var(--rvt-size-1) var(--rvt-color-base-ultra-light);
-	color: var(--color-text);
+	color: var(--_color-text);
 	display: inline-flex;
 	font: var(--rvt-font-14-bold);
 	gap: var(--rvt-spacing-xxs);
 	padding: var(--rvt-size-1) var(--rvt-size-12);
 	text-decoration: none;
 	white-space: nowrap;
+
+	& strong {
+		font-weight: inherit;
+	}
 }
 
+/* Normal tone */
+
+rvt-badge,
+rvt-badge[tone="normal"],
 span.rvt-badge {
-	--color-background: var(--rvt-color-brand-extra-light);
-	--color-border: var(--rvt-color-brand-light);
-	--color-text: var(--rvt-color-brand-main);
+	--_color-background: var(--rvt-color-brand-extra-light);
+	--_color-border: var(--rvt-color-brand-light);
+	--_color-text: var(--rvt-color-brand-main);
 
+	&[intent="info"],
 	&.rvt-badge--info {
-		--color-background: var(--rvt-color-info-background);
-		--color-border: var(--rvt-color-info-border);
-		--color-text: var(--rvt-color-info-main);
+		--_color-background: var(--rvt-color-info-background);
+		--_color-border: var(--rvt-color-info-border);
+		--_color-text: var(--rvt-color-info-main);
 	}
 
+	&[intent="success"],
 	&.rvt-badge--success {
-		--color-background: var(--rvt-color-success-background);
-		--color-border: var(--rvt-color-success-border);
-		--color-text: var(--rvt-color-success-main);
+		--_color-background: var(--rvt-color-success-background);
+		--_color-border: var(--rvt-color-success-border);
+		--_color-text: var(--rvt-color-success-main);
 	}
 
+	&[intent="warning"],
 	&.rvt-badge--warning {
-		--color-background: var(--rvt-color-warning-background);
-		--color-border: var(--rvt-color-warning-border);
-		--color-text: var(--rvt-color-base-main);
+		--_color-background: var(--rvt-color-warning-background);
+		--_color-border: var(--rvt-color-warning-border);
+		--_color-text: var(--rvt-color-base-main);
 	}
 
+	&[intent="danger"],
 	&.rvt-badge--danger {
-		--color-background: var(--rvt-color-danger-background);
-		--color-border: var(--rvt-color-danger-border);
-		--color-text: var(--rvt-color-danger-main);
+		--_color-background: var(--rvt-color-danger-background);
+		--_color-border: var(--rvt-color-danger-border);
+		--_color-text: var(--rvt-color-danger-main);
 	}
 }
 
+/* Strong tone */
+
+rvt-badge[tone="strong"],
 strong.rvt-badge {
-	--color-background: var(--rvt-color-base-main);
-	--color-border: transparent;
-	--color-text: var(--rvt-color-base-ultra-light);
+	--_color-background: var(--rvt-color-base-main);
+	--_color-border: transparent;
+	--_color-text: var(--rvt-color-base-ultra-light);
 
+	&[intent="info"],
 	&.rvt-badge--info {
-		--color-background: var(--rvt-color-info-main);
-		--color-text: var(--rvt-color-base-ultra-light);
+		--_color-background: var(--rvt-color-info-main);
+		--_color-border: transparent;
+		--_color-text: var(--rvt-color-base-ultra-light);
 	}
 
+	&[intent="success"],
 	&.rvt-badge--success {
-		--color-background: var(--rvt-color-success-main);
-		--color-text: var(--rvt-color-base-ultra-light);
+		--_color-background: var(--rvt-color-success-main);
+		--_color-border: transparent;
+		--_color-text: var(--rvt-color-base-ultra-light);
 	}
 
+	&[intent="warning"],
 	&.rvt-badge--warning {
-		--color-background: var(--rvt-color-warning-main);
-		--color-text: var(--rvt-color-base-main);
+		--_color-background: var(--rvt-color-warning-main);
+		--_color-border: transparent;
+		--_color-text: var(--rvt-color-base-main);
 	}
 
+	&[intent="danger"],
 	&.rvt-badge--danger {
-		--color-background: var(--rvt-color-danger-main);
-		--color-text: var(--rvt-color-base-ultra-light);
+		--_color-background: var(--rvt-color-danger-main);
+		--_color-border: transparent;
+		--_color-text: var(--rvt-color-base-ultra-light);
 	}
 }
