@@ -191,6 +191,21 @@ Rather than this:
 <rvt-social-link></rvt-social-link>
 ```
 
+### Global attributes
+
+Attributes on an `<rvt-*>` element, such as `size` and `tone`, are valid HTML: the HTML standard allows any attribute on a custom element.
+
+However, Rivet defines two global non-standard attributes:
+
+- `rvt-slot`, for [slots](#slots)
+- `rvt-util`, for [utilities](#utility-attributes)
+
+The [W3C validator](https://validator.w3.org/nu/) flags them, as it does similar attributes from libraries such as htmx and Angular. Browsers ignore unknown attributes, so they do not affect rendering or accessibility.
+
+Rivet's supported validation is the `@rivet-iu/cli` linter.
+
+**Note:** We may need to rename these global attributes to `data-rvt-*` to satisfy other validators.
+
 ### Utility attributes
 
 Some features apply to native elements directly rather than through a custom element. These use an `rvt-*` attribute on the native element. For example, to visually hide a focusable link while keeping it available to screen readers:
