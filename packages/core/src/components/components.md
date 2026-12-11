@@ -214,31 +214,15 @@ Prefer a custom element or a native attribute. Do not add other global attribute
 
 ### Utility attributes
 
-Some features apply to native elements directly rather than through a custom element. These use the `data-rvt-util` attribute on the native element. For example, to visually hide a focusable link while keeping it available to screen readers:
+Utilities apply a single, reusable style to an element, such as spacing, layout, or visually hiding content. Apply them with the `data-rvt-util` attribute. Separate multiple utilities with spaces.
 
 ```html
 <a href="/account" data-rvt-util="sr-only">Account</a>
 ```
 
-Use a utility attribute when the feature must apply to the native element itself:
+Prefer a component when one covers the need. Use utilities for adjustments that components do not handle, such as the spacing and layout.
 
-- The element is interactive and needs to receive focus, such as a link or button.
-- The element cannot be wrapped because HTML requires a specific parent. For example, `<caption>` must be a direct child of `<table>`, and `<legend>` must be the first child of `<fieldset>`. Putting `<rvt-sr-only>` inside the element does not help either, because the element itself still renders.
-
-```html
-<table>
-	<caption data-rvt-util="sr-only">
-		Course schedule
-	</caption>
-	…
-</table>
-```
-
-Otherwise, use a custom element:
-
-```html
-<rvt-sr-only>Page</rvt-sr-only>
-```
+Each utility is documented in its own folder under `utilities/`. For example, see [sr-only.md](../utilities/sr-only/sr-only.md) for when to use `data-rvt-util="sr-only"` instead of `<rvt-sr-only>`.
 
 ## Semantics
 

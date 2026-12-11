@@ -1,8 +1,8 @@
 # v3 alignment tasks
 
-Tasks to align v3 components with [components.md](components.md) and [principles.md](../../../../principles.md). Check off each task in the pull request that completes it. When a component's `.md` file exists, move that component's remaining tasks into it, under "Proposed tasks." Delete this file when every task is done.
+Tasks to align v3 components and utilities with [components.md](components/components.md) and [principles.md](../../../principles.md). Check off each task in the pull request that completes it. When a component or utility has its own `.md` file, move its remaining tasks into that file, under "Proposed tasks." Delete this file when every task is done.
 
-Scope: components that define an `rvt-*` element in `.metadata.js` (breadcrumbs, button, eyebrow, icon, link, loader, pagination, series-nav, sr-only, table), plus the global attributes they rely on. v2 components are out of scope, including Cal (the example in the Parts section) and Sticker.
+Scope: components that define an `rvt-*` element in `.metadata.js` (breadcrumbs, button, eyebrow, icon, link, loader, pagination, series-nav, sr-only, table), plus the global attributes and utilities they rely on. v2 components are out of scope, including Cal (the example in the Parts section) and Sticker.
 
 ## Global attributes
 
@@ -16,6 +16,11 @@ Scope: components that define an `rvt-*` element in `.metadata.js` (breadcrumbs,
   - `data-rvt-part` used outside an `rvt-*` element
   - a part name the ancestor component does not list in its metadata
 - [ ] Decide where each component lists its part names in `.metadata.js` (for example, a `parts` export), so the linter rule can read them.
+
+## Utilities
+
+- [ ] Migrate the v2 utility classes to `data-rvt-util` values: border, color, display, flex, gap, shadow, spacing, stack, typography, visibility, width, and z-index (for example, `rvt-flex` and `rvt-p-all-xs`). Decide on the value names, add deprecation entries for the old classes, and add a `.md` file for each utility, like `utilities/sr-only/sr-only.md`.
+- [ ] In `utilities/sr-only/sr-only.css`, replace the deprecated `clip: rect(0 0 0 0)` with `clip-path: inset(50%)`.
 
 ## Standards checks
 
@@ -32,12 +37,12 @@ From the "Standards over shortcuts" principle.
   - `<rvt-button>` and `<rvt-link type="action">` default to 40px, between `medium` (32px) and `x-large` (48px), so the default is effectively `large`. There is no `[size="large"]` rule.
   - `<rvt-loader>` defaults to 16px, the same as `xxs`.
   - Then either update the spec to say the default depends on the component, or change the CSS so no `size` attribute means `medium`.
-- [ ] Add a `.md` file to each component folder (none exist yet). Cover what it is, when to use it, when not to use it, and why it works the way it does.
+- [ ] Add a `.md` file to each component folder. Only `sr-only` has one so far; use it as a model. Cover what it is, when to use it, when not to use it, and why it works the way it does.
 - [ ] Remove `rvt-*` classes from v3 sandbox examples. The spec treats any `rvt-*` class as a v2 leftover:
-  - `button/button-stretch.astro`: `rvt-button-group`
-  - `icon/icon.astro`: `rvt-list-plain`, `rvt-items-center`, `rvt-flex`, `rvt-gap-xs`
-  - `loader/loader-centered.astro`: `rvt-flex`, `rvt-justify-center`, `rvt-p-tb-xxl`, `rvt-border-all`, `rvt-border-radius`
-  - `table/table.astro`: `rvt-stack`
+  - `components/button/button-stretch.astro`: `rvt-button-group`
+  - `components/icon/icon.astro`: `rvt-list-plain`, `rvt-items-center`, `rvt-flex`, `rvt-gap-xs`
+  - `components/loader/loader-centered.astro`: `rvt-flex`, `rvt-justify-center`, `rvt-p-tb-xxl`, `rvt-border-all`, `rvt-border-radius`
+  - `components/table/table.astro`: `rvt-stack`
 
 ## Button
 
