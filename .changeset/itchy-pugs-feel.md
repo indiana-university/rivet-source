@@ -2,4 +2,4 @@
 "@rivet-iu/core": patch
 ---
 
-Document component architecture.
+Documented component architecture. Added task list needed to align codebase to new architecture.
