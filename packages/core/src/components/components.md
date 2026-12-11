@@ -220,7 +220,21 @@ Some features apply to native elements directly rather than through a custom ele
 <a href="/account" data-rvt-util="sr-only">Account</a>
 ```
 
-Use a utility attribute when the feature must stay on the native element, such as an interactive element that needs to receive focus. Otherwise, use a custom element:
+Use a utility attribute when the feature must apply to the native element itself:
+
+- The element is interactive and needs to receive focus, such as a link or button.
+- The element cannot be wrapped because HTML requires a specific parent. For example, `<caption>` must be a direct child of `<table>`, and `<legend>` must be the first child of `<fieldset>`. Putting `<rvt-sr-only>` inside the element does not help either, because the element itself still renders.
+
+```html
+<table>
+	<caption data-rvt-util="sr-only">
+		Course schedule
+	</caption>
+	…
+</table>
+```
+
+Otherwise, use a custom element:
 
 ```html
 <rvt-sr-only>Page</rvt-sr-only>

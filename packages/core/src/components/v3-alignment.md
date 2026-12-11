@@ -24,6 +24,7 @@ From the "Standards over shortcuts" principle.
 - [ ] Add W3C validation of the sandbox examples to CI. HTML-validate does not check for unknown attributes, which is why `rvt-util` went unnoticed. Options:
   - Run the W3C validator locally using the `vnu-jar` npm package (needs Java in CI).
   - Write a custom HTML-validate rule that flags attributes on native elements that are not defined by the HTML standard, `aria-*`, or `data-*`.
+- [ ] Add the standard `text-size-adjust: 100%` to `base/reset.css`. It currently sets only `-webkit-text-size-adjust: 100%`. Keep the prefixed line as a fallback for Safari.
 
 ## All components
 
@@ -74,9 +75,9 @@ From the "Standards over shortcuts" principle.
 
 ## sr-only
 
+- [ ] In `utilities/sr-only/sr-only.astro`, replace `<span rvt-util="sr-only">` with `<rvt-sr-only>`. A `<span>` is neither interactive nor restricted to a specific parent, so it does not need the utility attribute.
 - [ ] The `.rvt-sr-only` deprecation in `utilities/sr-only/sr-only.metadata.js` only suggests the utility attribute. The spec says to use `<rvt-sr-only>` unless the element must receive focus. Update the replacement message to cover both `<rvt-sr-only>` and `data-rvt-util="sr-only"`.
 
 ## Open questions
 
 - [ ] The W3C validator shows an info notice (not an error) for `name` on custom elements: "The 'name' attribute is never allowed on the 'rvt-icon' element." `type`, `size`, `icon`, `src`, and other names do not trigger it. Decide whether to keep `name` as the shared attribute or switch to `icon`, which passes cleanly.
-- [ ] The table examples use `data-rvt-util="sr-only"` on `<caption>`, which is not interactive. Either use `<caption><rvt-sr-only>…</rvt-sr-only></caption>`, or update the spec to say that hiding a whole element is also a valid use of the utility attribute.
