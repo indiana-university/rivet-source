@@ -107,6 +107,16 @@ Typical values:
 - `warning`
 - `danger`
 
+### `name`
+
+Use `name` to choose an item from a predefined set, such as an icon or sticker. The values are the keys of that set, so there are no typical values and no default.
+
+```html
+<rvt-icon name="chevron-left"></rvt-icon>
+```
+
+`name` identifies the item only. It does not give the element an accessible name. To label it for screen readers, use `<rvt-sr-only>`.
+
 ### `size`
 
 Set `size` to change a component's scale. Values use the CSS [`font-size` keywords](https://developer.mozilla.org/en-US/docs/Web/CSS/font-size#values) (`small`, not `sm`) so they are easy to read and familiar. Dimensions are multiples of `4px`.
@@ -397,7 +407,7 @@ Because v3 components do not use classes, this makes it easy to tell what Rivet 
 3. Use semantic HTML inside the element. Do not add a `role` to the `<rvt-*>` element.
 4. Add `data-rvt-part` to parts that semantics cannot identify, and list the part names in the metadata.
 5. Add any v2 classes the component replaces to `deprecatedClasses`, with a `replacement` where one exists.
-6. Use the shared attributes (`intent`, `size`, `spacing`, `tone`, `trait`, `type`) before adding new ones.
+6. Use the shared attributes (`intent`, `name`, `size`, `spacing`, `tone`, `trait`, `type`) before adding new ones.
 7. Write `.test.js` cases for valid and invalid markup.
 8. Add `.astro` examples for the sandbox.
 9. Write the `.md` file.
