@@ -195,23 +195,19 @@ Rather than this:
 
 Attributes on an `<rvt-*>` element, such as `size` and `tone`, are valid HTML: the HTML standard allows any attribute on a custom element.
 
-However, Rivet defines two global non-standard attributes:
+Rivet also defines two global attributes for native elements. They use the standard `data-*` prefix, so they are valid HTML:
 
-- `rvt-slot`, for [slots](#slots)
-- `rvt-util`, for [utilities](#utility-attributes)
+- `data-rvt-part`, for [parts](#parts)
+- `data-rvt-util`, for [utilities](#utility-attributes)
 
-The [W3C validator](https://validator.w3.org/nu/) flags them, as it does similar attributes from libraries such as htmx and Angular. Browsers ignore unknown attributes, so they do not affect rendering or accessibility.
-
-Rivet's supported validation is the `@rivet-iu/cli` linter.
-
-**Note:** We may need to rename these global attributes to `data-rvt-*` to satisfy other validators.
+Prefer a custom element or a native attribute. Do not add other global attributes.
 
 ### Utility attributes
 
-Some features apply to native elements directly rather than through a custom element. These use an `rvt-*` attribute on the native element. For example, to visually hide a focusable link while keeping it available to screen readers:
+Some features apply to native elements directly rather than through a custom element. These use the `data-rvt-util` attribute on the native element. For example, to visually hide a focusable link while keeping it available to screen readers:
 
 ```html
-<a href="/account" rvt-util="sr-only">Account</a>
+<a href="/account" data-rvt-util="sr-only">Account</a>
 ```
 
 Use a utility attribute when the feature must stay on the native element, such as an interactive element that needs to receive focus. Otherwise, use a custom element:
@@ -321,17 +317,17 @@ Rather than this Rivet v2 markup:
 </nav>
 ```
 
-## Slots
+## Parts
 
-Some parts of a component cannot be identified by their semantics alone. For example, the month, day, and year of a calendar tile are all short pieces of text with no matching HTML element. Give these parts an `rvt-slot` attribute that names their role in the component.
+Some parts of a component cannot be identified by their semantics alone. For example, the month, day, and year of a calendar tile are all short pieces of text with no matching HTML element. Give these parts a `data-rvt-part` attribute that names their role in the component.
 
 For example, do this:
 
 ```html
 <rvt-cal>
-	<span rvt-slot="month">Nov</span>
-	<span rvt-slot="day">30</span>
-	<span rvt-slot="year">2026</span>
+	<span data-rvt-part="month">Nov</span>
+	<span data-rvt-part="day">30</span>
+	<span data-rvt-part="year">2026</span>
 </rvt-cal>
 ```
 
@@ -345,15 +341,13 @@ Rather than this Rivet v2 markup:
 </div>
 ```
 
-Follow these rules when using slots:
+Follow these rules when naming parts:
 
-- Use semantics first. Use `rvt-slot` only when no native element or attribute identifies the part, the way `rel` identifies previous and next links in pagination.
-- Put `rvt-slot` on whichever element fits the content. For short text, use `<span>`.
-- `rvt-slot` can be on any descendant of the component, not only a direct child.
-- Name slots for what the content is, not how it looks (`month`, not `large-text`). Slot names are lowercase and kebab-case.
-- Each component's `.metadata.js` file lists the slot names it supports. The linter flags any other names.
-
-**Note:** `rvt-slot` may be replaced with the native [`slot` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/slot) before v3 reaches beta.
+- Use semantics first. Use `data-rvt-part` only when no native element or attribute identifies the part, the way `rel` identifies previous and next links in pagination.
+- Put `data-rvt-part` on whichever element fits the content. For short text, use `<span>`.
+- `data-rvt-part` can be on any descendant of the component, not only a direct child.
+- Name parts for what the content is, not how it looks (`month`, not `large-text`). Names are lowercase and kebab-case.
+- Each component's `.metadata.js` file lists the part names it supports. The linter flags any other names.
 
 ## Why v3 is class-less
 
@@ -394,14 +388,14 @@ v3 relies on native attributes to simplify styling. For example, the [`rel` attr
 
 The linter flags any `<svg>` inside `<rvt-pagination>` and suggests the matching `rel` value instead.
 
-Because v3 components do not use classes, this makes it easy to tell what Rivet provides from what your team added. `rvt-*` elements and attributes are Rivet, and classes are yours.
+Because v3 components do not use classes, this makes it easy to tell what Rivet provides from what your team added. `rvt-*` elements and `data-rvt-*` attributes are Rivet, and classes are yours.
 
 ## Checklist for a new or migrated component
 
 1. Create a folder named after the element, without the `rvt-` prefix.
 2. Write the `.metadata.js` file: elements, attributes, permitted content, and required ancestors and descendants.
 3. Use semantic HTML inside the element. Do not add a `role` to the `<rvt-*>` element.
-4. Add `rvt-slot` to parts that semantics cannot identify, and list the slot names in the metadata.
+4. Add `data-rvt-part` to parts that semantics cannot identify, and list the part names in the metadata.
 5. Add any v2 classes the component replaces to `deprecatedClasses`, with a `replacement` where one exists.
 6. Use the shared attributes (`intent`, `size`, `spacing`, `tone`, `trait`, `type`) before adding new ones.
 7. Write `.test.js` cases for valid and invalid markup.
