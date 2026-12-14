@@ -72,7 +72,7 @@ a.rvt-button--cta {
 	}
 }
 
-rvt-link[type="action"][size="extra-large"] {
+rvt-link[type="action"][size="x-large"] {
 	--_size-height: var(--rvt-size-48);
 }
 
@@ -165,8 +165,8 @@ a.rvt-button--cta {
 	}
 }
 
-rvt-link[type="action"][trait="stretch"],
-rvt-link[type="action"][trait="stretch"] a,
+rvt-link[type="action"][trait~="stretch"],
+rvt-link[type="action"][trait~="stretch"] a,
 a.rvt-button--cta.rvt-button--full-width {
 	width: 100%;
 }

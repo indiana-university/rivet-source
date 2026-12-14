@@ -46,16 +46,25 @@ export const deprecatedClasses = [
 	},
 ];
 
+function allowedOnlyWithAction(node) {
+	if (node.getAttribute("type") !== "action") {
+		return `only allowed when [type="action"]`;
+	}
+	return null;
+}
+
 export const elements = {
 	"rvt-link": {
 		attributes: {
 			size: {
-				enum: ["large", "small", "medium", "extra-large"],
+				allowed: allowedOnlyWithAction,
+				enum: ["small", "medium", "large", "x-large"],
 			},
 			tone: {
 				enum: ["normal", "strong", "subtle"],
 			},
 			trait: {
+				allowed: allowedOnlyWithAction,
 				enum: ["stretch"],
 				list: true,
 			},

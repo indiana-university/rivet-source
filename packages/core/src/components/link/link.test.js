@@ -9,13 +9,36 @@ import { deprecatedClasses, elements } from "./link.metadata.js";
 
 test("attributes", async () => {
 	const { attributes } = elements["rvt-link"];
-	for (const attr of Object.keys(attributes)) {
+	for (const value of attributes.type.enum) {
+		await expect(`<rvt-link type="${value}"></rvt-link>`).toBeValid();
+	}
+	for (const attr of Object.keys(attributes).filter((a) => a !== "type")) {
 		for (const value of attributes[attr].enum) {
-			await expect(`<rvt-link ${attr}="${value}"></rvt-link>`).toBeValid();
+			await expect(
+				`<rvt-link type="action" ${attr}="${value}"></rvt-link>`,
+			).toBeValid();
 		}
 	}
-	await expect(`<rvt-link size="sm"></rvt-link>`).toBeInvalid();
-	await expect(`<rvt-link size="small medium"></rvt-link>`).toBeInvalid();
+	await expect(`<rvt-link type="action" size="sm"></rvt-link>`).toBeInvalid();
+	await expect(
+		`<rvt-link type="action" size="extra-large"></rvt-link>`,
+	).toBeInvalid();
+	await expect(
+		`<rvt-link type="action" size="small medium"></rvt-link>`,
+	).toBeInvalid();
+});
+
+test("size and trait require type action", async () => {
+	for (const attr of ["size", "trait"]) {
+		const value = elements["rvt-link"].attributes[attr].enum[0];
+		await expect(`<rvt-link ${attr}="${value}"></rvt-link>`).toBeInvalid();
+		for (const type of ["skip", "social"]) {
+			await expect(
+				`<rvt-link type="${type}" ${attr}="${value}"></rvt-link>`,
+			).toBeInvalid();
+		}
+	}
+	await expect(`<rvt-link type="skip" tone="strong"></rvt-link>`).toBeValid();
 });
 
 test("deprecated classes", async () => {

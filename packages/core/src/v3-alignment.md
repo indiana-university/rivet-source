@@ -60,10 +60,10 @@ From the "Standards over shortcuts" principle.
 
 ## Link
 
-- [ ] Rename `size="extra-large"` to `x-large` in the metadata, CSS, tests, and examples.
-- [ ] Change `[trait="stretch"]` to `[trait~="stretch"]` in `link.css`.
-- [ ] Rename the examples to the `<component>-<variation>.astro` pattern: `action-link.astro` → `link-action.astro`, `skip-link.astro` → `link-skip.astro`, `social-link.astro` → `link-social.astro`.
-- [ ] `size` and `trait` are only styled with `type="action"`, but the metadata allows them on any `<rvt-link>`. Restrict them in the metadata with `allowed()`.
+- [x] Rename `size="extra-large"` to `x-large` in the metadata, CSS, tests, and examples.
+- [x] Change `[trait="stretch"]` to `[trait~="stretch"]` in `link.css`.
+- [x] Rename the examples to the `<component>-<variation>.astro` pattern: `action-link.astro` → `link-action.astro`, `skip-link.astro` → `link-skip.astro`, `social-link.astro` → `link-social.astro`.
+- [x] `size` and `trait` are only styled with `type="action"`, but the metadata allows them on any `<rvt-link>`. Restrict them in the metadata with `allowed()`.
 
 ## Loader
 
