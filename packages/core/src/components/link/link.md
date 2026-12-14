@@ -183,7 +183,7 @@ The linter flags these v2 classes and suggests the v3 replacement. See `deprecat
 
 This file is based on the [Rivet 3 Guide](https://manselldesign.github.io/rivet-component-guide/#link). The guide also has the full spec for heights, padding, colors, and focus styles.
 
-## Proposed tasks
+## Tasks
 
 - [ ] The guide says links have no icon option, but `link.css` hides the arrow when the link contains an `<rvt-icon>` and styles the icon. Decide whether to remove that support and have the linter flag `<rvt-icon>` inside `<rvt-link>`.
 - [ ] The guide uses a 12px arrow for `medium` and `small` action links, and for `small` icon-only links. `link.css` always draws a 16px arrow, and only scales an `<rvt-icon>` for `small`.
