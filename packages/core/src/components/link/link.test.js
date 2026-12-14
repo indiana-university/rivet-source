@@ -28,8 +28,8 @@ test("attributes", async () => {
 	).toBeInvalid();
 });
 
-test("size and trait require type action", async () => {
-	for (const attr of ["size", "trait"]) {
+test("size, tone, and trait require type action", async () => {
+	for (const attr of ["size", "tone", "trait"]) {
 		const value = elements["rvt-link"].attributes[attr].enum[0];
 		await expect(`<rvt-link ${attr}="${value}"></rvt-link>`).toBeInvalid();
 		for (const type of ["skip", "social"]) {
@@ -38,7 +38,6 @@ test("size and trait require type action", async () => {
 			).toBeInvalid();
 		}
 	}
-	await expect(`<rvt-link type="skip" tone="strong"></rvt-link>`).toBeValid();
 });
 
 test("deprecated classes", async () => {

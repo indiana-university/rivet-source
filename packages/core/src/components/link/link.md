@@ -113,7 +113,7 @@ Use `trait="stretch"` to make the link fill the width of its container.
 </rvt-link>
 ```
 
-`size` and `trait` only apply to `type="action"`.
+`size`, `tone`, and `trait` only apply to `type="action"`.
 
 ### Groups
 
@@ -187,4 +187,3 @@ This file is based on the [Rivet 3 Guide](https://manselldesign.github.io/rivet-
 
 - [ ] The guide says links have no icon option, but `link.css` hides the arrow when the link contains an `<rvt-icon>` and styles the icon. Decide whether to remove that support and have the linter flag `<rvt-icon>` inside `<rvt-link>`.
 - [ ] The guide uses a 12px arrow for `medium` and `small` action links. `link.css` always draws a 16px arrow, and only scales an `<rvt-icon>` for `small`.
-- [ ] `tone` is only styled with `type="action"`, but the metadata allows it on any `<rvt-link>`. Consider restricting it with `allowed()`, as `size` and `trait` are.

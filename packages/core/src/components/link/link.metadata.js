@@ -61,6 +61,7 @@ export const elements = {
 				enum: ["small", "medium", "large", "x-large"],
 			},
 			tone: {
+				allowed: allowedOnlyWithAction,
 				enum: ["normal", "strong", "subtle"],
 			},
 			trait: {
