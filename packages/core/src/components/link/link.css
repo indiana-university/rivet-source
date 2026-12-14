@@ -9,7 +9,6 @@ a.rvt-button--cta {
 	--_color-border-hover: var(--rvt-color-theme-background-inverse-strong);
 	--_color-background: transparent;
 	--_color-background-hover: transparent;
-	--_color-background-pressed: var(--rvt-color-theme-background-strong);
 	--_color-text: var(--rvt-color-theme-text-strong);
 	--_color-text-hover: var(--rvt-color-theme-background-inverse-strong);
 	--_font: var(--rvt-font-16-bold);
@@ -23,7 +22,6 @@ a.rvt-button--cta {
 	--_size-border-total: calc(var(--_size-border) * 2);
 	--_size-height: var(--rvt-size-40);
 	--_size-line-gap: var(--rvt-size-4);
-	--_size-pressed: var(--rvt-size-2);
 }
 
 rvt-link[type="action"] {
@@ -87,7 +85,6 @@ a.rvt-button--cta.rvt-button--small {
 	--_font: var(--rvt-font-14-bold);
 	--_gap: var(--rvt-size-4);
 	--_size-height: var(--rvt-size-24);
-	--_size-pressed: var(--rvt-size-1);
 
 	&:not(.rvt-button--subtle) rvt-icon svg {
 		transform: scale(calc(12 / 16));
@@ -98,7 +95,6 @@ rvt-link[type="action"][tone="strong"],
 a.rvt-button--cta.rvt-button--strong {
 	--_color-background: var(--rvt-color-theme-background-inverse);
 	--_color-background-hover: var(--rvt-color-theme-background-inverse-strong);
-	--_color-background-pressed: var(--rvt-color-theme-background-inverse-strong);
 	--_color-border: transparent;
 	--_color-text: var(--rvt-color-theme-background);
 	--_color-text-hover: var(--rvt-color-theme-background);
@@ -107,7 +103,6 @@ a.rvt-button--cta.rvt-button--strong {
 rvt-link[type="action"][tone="subtle"],
 a.rvt-button--cta.rvt-button--subtle {
 	--_color-background-hover: transparent;
-	--_color-background-pressed: var(--rvt-color-theme-background-strong);
 	--_color-border: transparent;
 	--_color-border-hover: transparent;
 	--_color-text: var(--rvt-color-theme-text);
