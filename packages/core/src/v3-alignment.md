@@ -58,13 +58,6 @@ From the "Standards over shortcuts" principle.
 
 - [ ] Check `name` values against the icon set. A misspelled name currently renders nothing and passes the linter. The valid names are the keys in `@rivet-iu/tokens/tokens/icon.json`.
 
-## Link
-
-- [x] Rename `size="extra-large"` to `x-large` in the metadata, CSS, tests, and examples.
-- [x] Change `[trait="stretch"]` to `[trait~="stretch"]` in `link.css`.
-- [x] Rename the examples to the `<component>-<variation>.astro` pattern: `action-link.astro` → `link-action.astro`, `skip-link.astro` → `link-skip.astro`, `social-link.astro` → `link-social.astro`.
-- [x] `size` and `trait` are only styled with `type="action"`, but the metadata allows them on any `<rvt-link>`. Restrict them in the metadata with `allowed()`.
-
 ## Loader
 
 - [ ] Rename sizes to the CSS `font-size` keywords: `xxs` → `xx-small`, `xs` → `x-small`, `sm` → `small`, `md` → `medium`, `lg` → `large`, `xl` → `x-large`, `xxl` → `xx-large`. Update the `sizes` export, the CSS attribute selectors, tests, and examples. Keep the v2 `.rvt-loader--*` class selectors as they are.
