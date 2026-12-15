@@ -61,6 +61,11 @@ From the "Standards over shortcuts" principle.
 ## Loader
 
 - [ ] Rename sizes to the CSS `font-size` keywords: `xxs` → `xx-small`, `xs` → `x-small`, `sm` → `small`, `md` → `medium`, `lg` → `large`, `xl` → `x-large`, `xxl` → `xx-large`. Update the `sizes` export, the CSS attribute selectors, tests, and examples. Keep the v2 `.rvt-loader--*` class selectors as they are.
+- [ ] Decide with the accessibility team how the loader should behave with `prefers-reduced-motion: reduce`. The loader is the [exception](components/components.md#animation) to the no-animation rule, but its 0.8s infinite spin in `loader.css` does not change when people ask for less motion. Options to discuss:
+  - Slow the spin.
+  - Replace the spin with an animation that does not move, such as a pulse in opacity.
+  - Replace the spin with a static indicator, such as loading text.
+  - Keep the spin, because it is the only active feedback.
 
 ## Series nav
 
@@ -75,6 +80,12 @@ From the "Standards over shortcuts" principle.
 
 - [ ] In `utilities/sr-only/sr-only.astro`, replace `<span rvt-util="sr-only">` with `<rvt-sr-only>`. A `<span>` is neither interactive nor restricted to a specific parent, so it does not need the utility attribute.
 - [ ] The `.rvt-sr-only` deprecation in `utilities/sr-only/sr-only.metadata.js` only suggests the utility attribute. The spec says to use `<rvt-sr-only>` unless the element must receive focus. Update the replacement message to cover both `<rvt-sr-only>` and `data-rvt-util="sr-only"`.
+
+## Switch
+
+Switch is still a v2 component. Handle this task when it is migrated to v3.
+
+- [ ] Consider removing the `transition: left 0.2s ease` on the toggle's `::before` and `::after` in `switch.css`. The [Animation](components/components.md#animation) section says components do not animate, and the loader is the only exception.
 
 ## Open questions
 

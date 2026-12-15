@@ -357,6 +357,16 @@ Follow these rules when naming parts:
 - Name parts for what the content is, not how it looks (`month`, not `large-text`). Names are lowercase and kebab-case.
 - Each component's `.metadata.js` file lists the part names it supports. The linter flags any other names.
 
+## Animation
+
+Do not animate components. This includes CSS transitions. State changes, such as hover and focus, happen instantly.
+
+Rivet prioritizes accessibility. Motion can make some people dizzy or nauseous, and it can distract others from the task at hand. There are many unknowns about how to animate in a way that works for every audience, and respecting `prefers-reduced-motion` does not cover everyone who is affected. Avoiding animation is a safe way to keep the experience consistent and usable.
+
+If a design spec calls for animation, such as a fade on hover, leave it out.
+
+The exception is the [loader](loader/), which animates to give active feedback that something is happening. Without motion, people cannot tell a loading process from a stalled one.
+
 ## Why v3 is class-less
 
 Rivet v2 is built on [BEM-style CSS classes](https://www.getbem.com/), such as `rvt-pagination` and `rvt-pagination__item`. v3 moves away from classes toward custom elements that style the native HTML inside them.
@@ -403,9 +413,10 @@ Because v3 components do not use classes, this makes it easy to tell what Rivet 
 1. Create a folder named after the element, without the `rvt-` prefix.
 2. Write the `.metadata.js` file: elements, attributes, permitted content, and required ancestors and descendants.
 3. Use semantic HTML inside the element. Do not add a `role` to the `<rvt-*>` element.
-4. Add `data-rvt-part` to parts that semantics cannot identify, and list the part names in the metadata.
-5. Add any v2 classes the component replaces to `deprecatedClasses`, with a `replacement` where one exists.
-6. Use the shared attributes (`intent`, `name`, `size`, `spacing`, `tone`, `trait`, `type`) before adding new ones.
-7. Write `.test.js` cases for valid and invalid markup.
-8. Add `.astro` examples for the sandbox.
-9. Write the `.md` file.
+4. Do not add [animation](#animation), including transitions.
+5. Add `data-rvt-part` to parts that semantics cannot identify, and list the part names in the metadata.
+6. Add any v2 classes the component replaces to `deprecatedClasses`, with a `replacement` where one exists.
+7. Use the shared attributes (`intent`, `name`, `size`, `spacing`, `tone`, `trait`, `type`) before adding new ones.
+8. Write `.test.js` cases for valid and invalid markup.
+9. Add `.astro` examples for the sandbox.
+10. Write the `.md` file.

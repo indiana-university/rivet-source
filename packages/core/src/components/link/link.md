@@ -198,5 +198,3 @@ This file is based on the [Rivet 3 Guide](https://manselldesign.github.io/rivet-
 - [ ] The inline padding only matches the guide at `large`. Measured from the outside edge (1px border plus padding), the guide's 16, 16, 12, and 8px render as 20, 16, 14, and 10px. `link.css` calculates the inline padding as the block padding plus 8px, so it grows with the height. Set it per size instead.
   - Medium: 12px
   - Evaluate again once using 12px icon.
-- [ ] The guide calls for a 150ms fade on hover and focus changes, which is turned off for `prefers-reduced-motion: reduce`. `link.css` has no transitions.
-  - We don't use animations in this component.
