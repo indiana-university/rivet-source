@@ -48,6 +48,7 @@ test("permitted content", async () => {
 		`<rvt-badge><rvt-icon name="check"></rvt-icon> Success</rvt-badge>`,
 	).toBeValid();
 	await expect(`<rvt-badge><a href="#">Tagged</a></rvt-badge>`).toBeValid();
+	await expect(`<rvt-badge><b>New</b></rvt-badge>`).toBeValid();
 	await expect(`<rvt-badge><strong>New</strong></rvt-badge>`).toBeValid();
 	await expect(`<rvt-badge><div>New</div></rvt-badge>`).toBeInvalid();
 	await expect(`<rvt-badge><p>New</p></rvt-badge>`).toBeInvalid();

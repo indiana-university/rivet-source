@@ -10,7 +10,7 @@ export const tones = ["normal", "strong"];
 export const deprecatedClasses = [
 	{
 		class: "rvt-badge",
-		replacement: "<rvt-badge>",
+		replacement: ["<rvt-badge>", `<rvt-badge tone="strong">`],
 	},
 	{
 		class: "rvt-badge--danger",
@@ -47,6 +47,30 @@ export const deprecatedClasses = [
 	{
 		class: "rvt-badge--warning-secondary",
 		replacement: `<rvt-badge intent="warning">`,
+	},
+];
+
+export const requiredDescendants = [
+	{
+		element: "body",
+		required: [
+			{
+				query: ".rvt-badge",
+				not: [
+					".rvt-badge--danger",
+					".rvt-badge--danger-secondary",
+					".rvt-badge--info",
+					".rvt-badge--info-secondary",
+					".rvt-badge--secondary",
+					".rvt-badge--success",
+					".rvt-badge--success-secondary",
+					".rvt-badge--warning",
+					".rvt-badge--warning-secondary",
+				],
+				max: 0,
+				message: "Replace with <rvt-badge>",
+			},
+		],
 	},
 ];
 

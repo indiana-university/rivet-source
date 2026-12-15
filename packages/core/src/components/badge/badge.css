@@ -18,7 +18,7 @@ rvt-badge,
 	text-decoration: none;
 	white-space: nowrap;
 
-	& strong {
+	& :is(b, strong) {
 		font-weight: inherit;
 	}
 }
