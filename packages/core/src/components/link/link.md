@@ -200,8 +200,3 @@ This file is based on the [Rivet 3 Guide](https://manselldesign.github.io/rivet-
   - Evaluate again once using 12px icon.
 - [ ] The guide calls for a 150ms fade on hover and focus changes, which is turned off for `prefers-reduced-motion: reduce`. `link.css` has no transitions.
   - We don't use animations in this component.
-- [ ] In the dark and crimson themes, the hover color renders as `#efdfc8`. The guide's `brand-light` token is `#edddc4`. This is likely a difference in token values, not in the link styles.
-  - Confirmed that this token did change.
-  - `brand-light`: `#edddc4`
-  - `brand-ultra-dark`: `#420505`
-  - `base-extra-light`: `#F7F7F8`
