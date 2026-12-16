@@ -1,5 +1,55 @@
 # @rivet-iu/core
 
+## 3.0.0-alpha.13
+
+### Minor Changes
+
+- [#918](https://github.com/indiana-university/rivet-source/pull/918) [`56c1360`](https://github.com/indiana-university/rivet-source/commit/56c1360d80fd867eac2c91c1792886661bb46c8d) Thanks [@gfitzwat](https://github.com/gfitzwat)! - Deprecated `.rvt-badge` classes in favor of `<rvt-badge>` with `intent` and `tone` attributes.
+
+- [#898](https://github.com/indiana-university/rivet-source/pull/898) [`d8d6e54`](https://github.com/indiana-university/rivet-source/commit/d8d6e5479e828cb612c561e2f3d4231226880d1d) Thanks [@zttodd](https://github.com/zttodd)! - - CLI: Added `init` command, which creates a starter `rivet.yaml` config file.
+  - Added a build function the CLI uses to build Rivet inside your project. Vite, Sass, and the Vite plugins are now regular dependencies instead of dev dependencies.
+
+- [#908](https://github.com/indiana-university/rivet-source/pull/908) [`3cc87f7`](https://github.com/indiana-university/rivet-source/commit/3cc87f7fa47f16b65cf355f946041f9c402550bf) Thanks [@basham](https://github.com/basham)! - Updated eyebrow style to use new `<rvt-eyebrow>` component.
+
+- [#910](https://github.com/indiana-university/rivet-source/pull/910) [`9122fd8`](https://github.com/indiana-university/rivet-source/commit/9122fd85559b2fc2a36826da47203eac5e5f5234) Thanks [@basham](https://github.com/basham)! - Added `<rvt-sr-only>` component and `rvt-util="sr-only"` utility.
+
+- [#912](https://github.com/indiana-university/rivet-source/pull/912) [`a9e69d7`](https://github.com/indiana-university/rivet-source/commit/a9e69d7f8ac597d68336d5954c204607cd0e5713) Thanks [@basham](https://github.com/basham)! - Deprecated `.rvt-pagination` in favor of `<rvt-pagination>`.
+
+- [#919](https://github.com/indiana-university/rivet-source/pull/919) [`8d28512`](https://github.com/indiana-university/rivet-source/commit/8d285126a65686bc0f2396d264e07234d82c11ac) Thanks [@basham](https://github.com/basham)! - Replaced button `width` attribute with `trait` attribute.
+
+- [#914](https://github.com/indiana-university/rivet-source/pull/914) [`d255437`](https://github.com/indiana-university/rivet-source/commit/d255437cc14e75809d4124c4058cb51cb1d59f58) Thanks [@gfitzwat](https://github.com/gfitzwat)! - Deprecated `.rvt-loader` in favor of `<rvt-loader>`, with size modifiers replaced by a `size` attribute. Also deprecated `.rvt-loader--reverse`, since color themes now adapt the loader to its context, and `.rvt-button--loading`, whose styles were dropped in Rivet 3; use `aria-busy` and `disabled` on the button instead.
+
+- [#913](https://github.com/indiana-university/rivet-source/pull/913) [`5606c2a`](https://github.com/indiana-university/rivet-source/commit/5606c2a1f481bdb40fec03723d9fcccf6cccdaa6) Thanks [@basham](https://github.com/basham)! - Deprecated `.rvt-seriesnav` in favor of `<rvt-series-nav>`.
+
+- [#911](https://github.com/indiana-university/rivet-source/pull/911) [`c8a4f43`](https://github.com/indiana-university/rivet-source/commit/c8a4f438c054781175693c02525b1184f103f1eb) Thanks [@basham](https://github.com/basham)! - Deprecated `.rvt-breadcrumbs` in favor of `<rvt-breadcrumbs>`.
+
+- [#920](https://github.com/indiana-university/rivet-source/pull/920) [`e72c4f9`](https://github.com/indiana-university/rivet-source/commit/e72c4f92a58d98e5d8ab1ebeb1d21f0f60db849c) Thanks [@basham](https://github.com/basham)! - Update skip and social links to use `<rvt-link>`
+
+- [#916](https://github.com/indiana-university/rivet-source/pull/916) [`7ec8847`](https://github.com/indiana-university/rivet-source/commit/7ec884715fbe15a5738649aefbc3520352e96a86) Thanks [@gfitzwat](https://github.com/gfitzwat)! - Deprecated `.rvt-table` classes in favor of `<rvt-table>` and `<section rvt-table-responsive>`.
+
+- [#915](https://github.com/indiana-university/rivet-source/pull/915) [`f378110`](https://github.com/indiana-university/rivet-source/commit/f378110dd16566dfa0eddb960aac21ee65b6eac5) Thanks [@basham](https://github.com/basham)! - - Deprecated `.rvt-button` in favor of `<rvt-button>`.
+  - Deprecated `.rvt-button--cta` and `.rvt-cta` in favor of `<rvt-link type="action">`.
+
+- [#922](https://github.com/indiana-university/rivet-source/pull/922) [`e66d603`](https://github.com/indiana-university/rivet-source/commit/e66d603a44db17dae62ec46a4b2c2f2d4f127286) Thanks [@basham](https://github.com/basham)! - - Core: Renamed `<rvt-link size="extra-large">` to `size="x-large"`, to match the CSS `font-size` keywords.
+  - `size`, `tone`, and `trait` on `<rvt-link>` now only apply to `type="action"`. The linter flags them on other types.
+  - Removed support for `<rvt-icon>` inside `<rvt-link>`. The link sets its icon from the `href`, and the linter flags any `<rvt-icon>`. v2 `.rvt-button--cta` markup is unchanged.
+  - Icon-only action links are now square at every size (48, 40, 32, and 24px).
+  - `trait="stretch"` on `<rvt-link>` now works when combined with other traits.
+  - Reduced the inline padding of action links and buttons.
+  - Documented the link component, and documented in the component architecture that components do not animate, except the loader.
+
+### Patch Changes
+
+- [#923](https://github.com/indiana-university/rivet-source/pull/923) [`f8c354f`](https://github.com/indiana-university/rivet-source/commit/f8c354fb0e4a211fae51e692158165b10642d5e8) Thanks [@basham](https://github.com/basham)! - Updated dependencies.
+  - Vite 8.4.4, Sass 1.109.0, and the Crimson Pro, Roboto Flex, and Roboto Mono fonts. The fonts cover a few more characters.
+
+- [#921](https://github.com/indiana-university/rivet-source/pull/921) [`fe98464`](https://github.com/indiana-university/rivet-source/commit/fe98464c62c6c45e026f53f362a1b290a3bae432) Thanks [@basham](https://github.com/basham)! - - Documented component architecture.
+  - Documented principles.
+  - Documented sr-only component and utility.
+  - Added task list needed to align codebase to new architecture.
+- Updated dependencies [[`f8c354f`](https://github.com/indiana-university/rivet-source/commit/f8c354fb0e4a211fae51e692158165b10642d5e8), [`d8d6e54`](https://github.com/indiana-university/rivet-source/commit/d8d6e5479e828cb612c561e2f3d4231226880d1d), [`e66d603`](https://github.com/indiana-university/rivet-source/commit/e66d603a44db17dae62ec46a4b2c2f2d4f127286)]:
+  - @rivet-iu/tokens@1.0.0-alpha.3
+
 ## 3.0.0-alpha.12
 
 ### Minor Changes

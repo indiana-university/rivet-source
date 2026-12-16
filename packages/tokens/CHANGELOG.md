@@ -1,5 +1,22 @@
 # @rivet-iu/tokens
 
+## 1.0.0-alpha.3
+
+### Minor Changes
+
+- [#898](https://github.com/indiana-university/rivet-source/pull/898) [`d8d6e54`](https://github.com/indiana-university/rivet-source/commit/d8d6e5479e828cb612c561e2f3d4231226880d1d) Thanks [@zttodd](https://github.com/zttodd)!
+  - Added a build function the CLI uses to build only the selected stickers. Style Dictionary, Sharp, SVGO, and png-to-ico are now regular dependencies instead of dev dependencies.
+  - Reduced sticker file size by optimizing sticker path data.
+
+- [#922](https://github.com/indiana-university/rivet-source/pull/922) [`e66d603`](https://github.com/indiana-university/rivet-source/commit/e66d603a44db17dae62ec46a4b2c2f2d4f127286) Thanks [@basham](https://github.com/basham)!
+  - Added `brand.ultra-dark` (`[#420505](https://github.com/indiana-university/rivet-source/issues/420505)`).
+  - Changed `base.extra-light` to `#F7F7F8` and `brand.light` to `#EDDDC4`.
+
+### Patch Changes
+
+- [#923](https://github.com/indiana-university/rivet-source/pull/923) [`f8c354f`](https://github.com/indiana-university/rivet-source/commit/f8c354fb0e4a211fae51e692158165b10642d5e8) Thanks [@basham](https://github.com/basham)! - Updated dependencies.
+  - Style Dictionary 5.8.0 and Sharp 0.35.6.
+
 ## 1.0.0-alpha.2
 
 ### Minor Changes
