@@ -61,11 +61,12 @@ a.rvt-button--cta {
 		cursor: not-allowed;
 		opacity: 0.4;
 	}
+}
 
-	&:has(> rvt-sr-only) {
-		--_padding-inline-extra: 0rem;
-		min-width: var(--_size-height);
-	}
+rvt-link[type="action"][trait~="icon-only"] a,
+a.rvt-button--cta:has(> rvt-sr-only) {
+	--_padding-inline-extra: 0rem;
+	min-width: var(--_size-height);
 }
 
 /* v2 only: <rvt-link> does not allow <rvt-icon>. */

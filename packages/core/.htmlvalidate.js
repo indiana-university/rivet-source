@@ -3,6 +3,7 @@ import { globSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ElementRequiredDescendantsRule from "./rules/element-required-descendants.js";
+import IconOnlyRule from "./rules/icon-only.js";
 
 const configDir = path.dirname(fileURLToPath(import.meta.url));
 const metadataFiles = globSync(path.join(configDir, "src/**/*.metadata.js"));
@@ -36,6 +37,7 @@ export default defineConfig({
 		{
 			rules: {
 				"rvt/element-required-descendants": ElementRequiredDescendantsRule,
+				"rvt/icon-only": IconOnlyRule,
 			},
 		},
 	],
@@ -58,5 +60,6 @@ export default defineConfig({
 			"error",
 			getOrCreateArray(config, "requiredDescendants").flat(),
 		],
+		"rvt/icon-only": ["error", getOrCreateArray(config, "iconOnly").flat()],
 	},
 });

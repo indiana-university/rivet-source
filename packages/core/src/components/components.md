@@ -82,6 +82,7 @@ Metadata can describe:
 | `requiredAncestors`   | Elements the component must be inside                | `<rvt-breadcrumbs>` must be inside `nav[aria-label]`           |
 | `requiredDescendants` | Rules about descendants                              | `<rvt-pagination>` allows at most one `a[aria-current="page"]` |
 | `allowed()`           | Custom rules, such as invalid attribute combinations | `<rvt-table>` disallows `trait="striped"` with `tone="subtle"` |
+| `iconOnly`            | Which components support `trait="icon-only"`         | `<rvt-link type="action">` checks the text of its `<a>`        |
 
 Rivet enforces this API with [HTML-validate](https://html-validate.org).
 
@@ -173,6 +174,23 @@ Rather than this:
 <rvt-button stretch></rvt-button>
 
 <rvt-table cells striped></rvt-table>
+```
+
+#### `icon-only`
+
+Use `trait="icon-only"` for a component that shows only an icon, such as an action link with just its arrow. Put the label in `<rvt-sr-only>`.
+
+CSS cannot tell whether an element has visible text, so the trait tells the component which layout to use. The linter checks that the trait matches the content. It flags a component with no visible text and no trait, and a component with the trait and visible text. Text in `<rvt-sr-only>`, in the `sr-only` utility, or in an element with `hidden` does not count as visible.
+
+To support it, list the component in the `iconOnly` export of its `.metadata.js` file. `element` matches the component, and `content` matches the descendant that holds its label:
+
+```js
+export const iconOnly = [
+	{
+		element: `rvt-link[type="action"]`,
+		content: `a`,
+	},
+];
 ```
 
 ### `type`

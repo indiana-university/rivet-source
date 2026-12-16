@@ -53,6 +53,68 @@ test("icons", async () => {
 	}
 });
 
+test("icon only", async () => {
+	await expect(`
+		<rvt-link type="action" trait="icon-only">
+			<a href="/">
+				<rvt-sr-only>Biology program details</rvt-sr-only>
+			</a>
+		</rvt-link>
+	`).toBeValid();
+	await expect(`
+		<rvt-link type="action">
+			<a href="/">
+				Read more
+				<rvt-sr-only>about admissions</rvt-sr-only>
+			</a>
+		</rvt-link>
+	`).toBeValid();
+	// No visible text, but missing the trait
+	await expect(`
+		<rvt-link type="action">
+			<a href="/">
+				<rvt-sr-only>Biology program details</rvt-sr-only>
+			</a>
+		</rvt-link>
+	`).toBeInvalid();
+	// The trait, but with visible text
+	await expect(`
+		<rvt-link type="action" trait="icon-only">
+			<a href="/">
+				Read more
+				<rvt-sr-only>about admissions</rvt-sr-only>
+			</a>
+		</rvt-link>
+	`).toBeInvalid();
+	// Visible text nested in another element
+	await expect(`
+		<rvt-link type="action" trait="icon-only">
+			<a href="/"><span>Read more</span></a>
+		</rvt-link>
+	`).toBeInvalid();
+	// The trait, but no label at all
+	await expect(`
+		<rvt-link type="action" trait="icon-only">
+			<a href="/"></a>
+		</rvt-link>
+	`).toBeInvalid();
+	await expect(`
+		<rvt-link type="action" trait="icon-only stretch">
+			<a href="/">
+				<rvt-sr-only>Biology program details</rvt-sr-only>
+			</a>
+		</rvt-link>
+	`).toBeInvalid();
+	// Social links have no visible text and do not use the trait
+	await expect(`
+		<rvt-link type="social">
+			<a href="https://www.instagram.com/iubloomington">
+				<rvt-sr-only>IU Bloomington on Instagram</rvt-sr-only>
+			</a>
+		</rvt-link>
+	`).toBeValid();
+});
+
 test("deprecated classes", async () => {
 	const deprecatedButtonClasses = deprecatedClasses.map((dc) => dc.class);
 	for (const _class of deprecatedButtonClasses) {

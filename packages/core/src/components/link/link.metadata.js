@@ -53,6 +53,18 @@ function allowedOnlyWithAction(node) {
 	return null;
 }
 
+function allowedTrait(node, attr) {
+	const notAction = allowedOnlyWithAction(node);
+	if (notAction) {
+		return notAction;
+	}
+	const tokens = typeof attr === "string" ? attr.split(/\s+/) : [];
+	if (tokens.includes("icon-only") && tokens.includes("stretch")) {
+		return `"icon-only" and "stretch" cannot be combined`;
+	}
+	return null;
+}
+
 export const elements = {
 	"rvt-link": {
 		attributes: {
@@ -65,8 +77,8 @@ export const elements = {
 				enum: ["normal", "strong", "subtle"],
 			},
 			trait: {
-				allowed: allowedOnlyWithAction,
-				enum: ["stretch"],
+				allowed: allowedTrait,
+				enum: ["icon-only", "stretch"],
 				list: true,
 			},
 			type: {
@@ -97,5 +109,12 @@ export const requiredDescendants = [
 				message: `Remove <rvt-icon>. The link sets its icon from the href`,
 			},
 		],
+	},
+];
+
+export const iconOnly = [
+	{
+		element: `rvt-link[type="action"]`,
+		content: `a`,
 	},
 ];

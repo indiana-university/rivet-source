@@ -93,15 +93,19 @@ Links keep the same height on desktop and mobile.
 
 ### Icon only
 
-An action link with only hidden text displays as a square with just the arrow. Use it only in tight spots where the words nearby already make the destination clear, such as the end of a table row. Only arrows are allowed.
+Use `trait="icon-only"` for an action link that displays as a square with just the arrow. Use it only in tight spots where the words nearby already make the destination clear, such as the end of a table row. Only arrows are allowed.
+
+Put the label in `<rvt-sr-only>`, so screen readers announce where the link goes:
 
 ```html
-<rvt-link type="action" size="small">
+<rvt-link type="action" size="small" trait="icon-only">
 	<a href="/programs/biology">
 		<rvt-sr-only>Biology program details</rvt-sr-only>
 	</a>
 </rvt-link>
 ```
+
+The linter flags an action link with no visible text and no `trait="icon-only"`, and an icon-only link with visible text. CSS cannot tell whether a link has visible text, so the trait tells the component which layout to use. `icon-only` cannot be combined with `stretch`.
 
 ### Stretch
 
@@ -190,5 +194,6 @@ This file is based on the [Rivet 3 Guide](https://manselldesign.github.io/rivet-
 - [ ] The guide uses a 12px arrow for `medium` and `small` action links, and for `small` icon-only links. `link.css` always draws a 16px arrow, and only scales an `<rvt-icon>` for `small`.
   - The arrow is for `small` only.
   - Add 12 pixel size arrows.
-- [ ] An action link with visible text and hidden text, such as `Read more <rvt-sr-only>about admissions</rvt-sr-only>`, also matches the icon-only selector, `a:has(> rvt-sr-only)`. CSS cannot tell whether a link has visible text, so this may need markup to mark icon-only links.
+- [x] An action link with visible text and hidden text, such as `Read more <rvt-sr-only>about admissions</rvt-sr-only>`, also matches the icon-only selector, `a:has(> rvt-sr-only)`. CSS cannot tell whether a link has visible text, so this may need markup to mark icon-only links.
+  - Added `trait="icon-only"`. The shared `rvt/icon-only` linter rule requires it on action links with no visible text, and flags it on links with visible text.
 - [ ] Confirm inline padding size in both Link and Button.

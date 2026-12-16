@@ -48,6 +48,7 @@ From the "Standards over shortcuts" principle.
 
 - [ ] Rename `size="extra-large"` to `x-large` in the metadata, CSS, tests, and examples.
 - [ ] Change `[trait="stretch"]` to `[trait~="stretch"]` in `button.css` so it still matches when more than one trait is set.
+- [ ] Use `trait="icon-only"` for icon-only buttons. `button.css` detects them with `:has(> rvt-icon):has(> rvt-sr-only)`, which also matches a button with visible text, an icon, and hidden text. Add `icon-only` to the trait enum, add the button to the `iconOnly` export with `content: "button"` (and one for `a`), select `[trait~="icon-only"]` in the CSS, and keep `.rvt-button--icon-only` for v2. See [`icon-only`](components/components.md#icon-only).
 
 ## Eyebrow
 
