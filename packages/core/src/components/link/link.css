@@ -64,10 +64,11 @@ a.rvt-button--cta {
 	&:has(> rvt-sr-only) {
 		--_padding-inline-extra: 0rem;
 	}
+}
 
-	rvt-icon {
-		padding: calc((1lh - var(--rvt-size-16)) / 2);
-	}
+/* v2 only: <rvt-link> does not allow <rvt-icon>. */
+a.rvt-button--cta rvt-icon {
+	padding: calc((1lh - var(--rvt-size-16)) / 2);
 }
 
 rvt-link[type="action"][size="x-large"] {
@@ -85,10 +86,11 @@ a.rvt-button--cta.rvt-button--small {
 	--_font: var(--rvt-font-14-bold);
 	--_gap: var(--rvt-size-4);
 	--_size-height: var(--rvt-size-24);
+}
 
-	&:not(.rvt-button--subtle) rvt-icon svg {
-		transform: scale(calc(12 / 16));
-	}
+/* v2 only: <rvt-link> does not allow <rvt-icon>. */
+a.rvt-button--cta.rvt-button--small:not(.rvt-button--subtle) rvt-icon svg {
+	transform: scale(calc(12 / 16));
 }
 
 rvt-link[type="action"][tone="strong"],
@@ -149,7 +151,7 @@ a.rvt-button--cta {
 		--_icon: var(--rvt-icon-arrow-up-right);
 	}
 
-	&:not(:has(rvt-icon))::after {
+	&::after {
 		background-color: currentColor;
 		clip-path: path(var(--_icon));
 		content: "";
@@ -158,6 +160,11 @@ a.rvt-button--cta {
 		height: var(--rvt-size-16);
 		width: var(--rvt-size-16);
 	}
+}
+
+/* v2 only: <rvt-link> does not allow <rvt-icon>. */
+a.rvt-button--cta:has(rvt-icon)::after {
+	content: none;
 }
 
 rvt-link[type="action"][trait~="stretch"],

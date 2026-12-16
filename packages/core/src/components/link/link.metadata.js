@@ -91,6 +91,11 @@ export const requiredDescendants = [
 				query: `a`,
 				max: 1,
 			},
+			{
+				query: `rvt-icon`,
+				max: 0,
+				message: `Remove <rvt-icon>. The link sets its icon from the href`,
+			},
 		],
 	},
 ];

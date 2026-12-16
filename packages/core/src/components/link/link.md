@@ -134,6 +134,8 @@ A social link is a small outlined square with a platform logo. The component pic
 | YouTube   | `https://www.youtube.com`, `https://youtu.be`          |
 | Other     | Anything else shows a generic link icon                |
 
+Rivet adds platforms as they are requested and needed. You currently cannot add your own social icon.
+
 Social links have no visible text, so give each one a label with `<rvt-sr-only>`:
 
 ```html
@@ -175,7 +177,7 @@ A skip link lets keyboard users jump past content. It is hidden until it receive
 
 In Rivet v2, these were separate classes: `rvt-cta`, `rvt-skip-link`, and `rvt-social-link`, with a modifier class for each social platform. v3 combines them into one component family with the `type` attribute, because they are all links that take people somewhere.
 
-v3 relies on the `href` to choose the arrow and the social logo. Because the destination is already in the markup, the icon always matches it, and you do not paste inline SVGs or pick a platform modifier.
+v3 relies on the `href` to choose the arrow and the social logo. Because the destination is already in the markup, the icon always matches it, and you do not paste inline SVGs or pick a platform modifier. For the same reason, the linter flags any `<rvt-icon>` inside `<rvt-link>`.
 
 The linter flags these v2 classes and suggests the v3 replacement. See `deprecatedClasses` in `link.metadata.js`.
 
@@ -185,11 +187,6 @@ This file is based on the [Rivet 3 Guide](https://manselldesign.github.io/rivet-
 
 ## Tasks
 
-- [ ] The guide says links have no icon option, but `link.css` hides the arrow when the link contains an `<rvt-icon>` and styles the icon. Decide whether to remove that support and have the linter flag `<rvt-icon>` inside `<rvt-link>`.
-  - We will add social icons as needed.
-  - Do not allow `<rvt-icon>` in social links.
-  - Do not allow `<rvt-icon>` in skip links.
-  - Do not allow `<rvt-icon>` in action links.
 - [ ] The guide uses a 12px arrow for `medium` and `small` action links, and for `small` icon-only links. `link.css` always draws a 16px arrow, and only scales an `<rvt-icon>` for `small`.
   - The arrow is for `small` only.
   - Add 12 pixel size arrows.

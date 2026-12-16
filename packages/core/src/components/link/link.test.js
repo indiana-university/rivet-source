@@ -40,6 +40,19 @@ test("size, tone, and trait require type action", async () => {
 	}
 });
 
+test("icons", async () => {
+	for (const type of ["action", "skip", "social"]) {
+		await expect(`
+			<rvt-link type="${type}">
+				<a href="/">
+					Go
+					<rvt-icon name="arrow-right"></rvt-icon>
+				</a>
+			</rvt-link>
+		`).toBeInvalid();
+	}
+});
+
 test("deprecated classes", async () => {
 	const deprecatedButtonClasses = deprecatedClasses.map((dc) => dc.class);
 	for (const _class of deprecatedButtonClasses) {
