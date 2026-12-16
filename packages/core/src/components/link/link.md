@@ -190,8 +190,7 @@ This file is based on the [Rivet 3 Guide](https://manselldesign.github.io/rivet-
 - [ ] The guide uses a 12px arrow for `medium` and `small` action links, and for `small` icon-only links. `link.css` always draws a 16px arrow, and only scales an `<rvt-icon>` for `small`.
   - The arrow is for `small` only.
   - Add 12 pixel size arrows.
-- [ ] Icon-only action links are smaller than the guide's squares, which match the height of links with words. The sandbox renders 40 × 40 (`x-large`), 32 × 32 (`large`), 28 × 28 (`medium`), and 20 × 20 (`small`), instead of 48, 40, 32, and 24. `<rvt-sr-only>` takes no space, so the link loses its line of text, but the block padding is still calculated as if the text were there. Consider setting the width and height to `--_size-height` for icon-only links.
-  - Accurate catch.
+- [ ] An action link with visible text and hidden text, such as `Read more <rvt-sr-only>about admissions</rvt-sr-only>`, also matches the icon-only selector, `a:has(> rvt-sr-only)`. It loses the extra 8px of inline padding, so its padding is narrower than other links of the same size. CSS cannot tell whether a link has visible text, so this may need markup to mark icon-only links.
 - [ ] The inline padding only matches the guide at `large`. Measured from the outside edge (1px border plus padding), the guide's 16, 16, 12, and 8px render as 20, 16, 14, and 10px. `link.css` calculates the inline padding as the block padding plus 8px, so it grows with the height. Set it per size instead.
   - Medium: 12px
   - Evaluate again once using 12px icon.

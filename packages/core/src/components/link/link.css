@@ -38,6 +38,7 @@ a.rvt-button--cta {
 	font: var(--_font);
 	gap: var(--_gap);
 	justify-content: center;
+	min-height: var(--_size-height);
 	padding-block: var(--_padding-block);
 	padding-inline: calc(var(--_padding-block) + var(--_padding-inline-extra));
 	text-decoration: none;
@@ -63,6 +64,7 @@ a.rvt-button--cta {
 
 	&:has(> rvt-sr-only) {
 		--_padding-inline-extra: 0rem;
+		min-width: var(--_size-height);
 	}
 }
 
@@ -141,8 +143,6 @@ a.rvt-button--cta {
 
 rvt-link[type="action"] a,
 a.rvt-button--cta {
-	justify-content: space-between;
-
 	&[href^="#"] {
 		--_icon: var(--rvt-icon-arrow-down);
 	}
