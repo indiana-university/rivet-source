@@ -18,7 +18,7 @@ rvt-button,
 	--_padding-block-total: calc(
 		var(--_size-height) - 1lh - var(--_size-border-total)
 	);
-	--_padding-inline-extra: var(--rvt-size-8);
+	--_padding-inline-extra: var(--rvt-size-6);
 	--_size-border: var(--rvt-size-1);
 	--_size-border-total: calc(var(--_size-border) * 2);
 	--_size-height: var(--rvt-size-40);

@@ -9,7 +9,6 @@ a.rvt-button--cta {
 	--_color-border-hover: var(--rvt-color-theme-background-inverse-strong);
 	--_color-background: transparent;
 	--_color-background-hover: transparent;
-	--_color-background-pressed: var(--rvt-color-theme-background-strong);
 	--_color-text: var(--rvt-color-theme-text-strong);
 	--_color-text-hover: var(--rvt-color-theme-background-inverse-strong);
 	--_font: var(--rvt-font-16-bold);
@@ -18,12 +17,11 @@ a.rvt-button--cta {
 	--_padding-block-total: calc(
 		var(--_size-height) - 1lh - var(--_size-border-total)
 	);
-	--_padding-inline-extra: var(--rvt-size-8);
+	--_padding-inline-extra: var(--rvt-size-6);
 	--_size-border: var(--rvt-size-1);
 	--_size-border-total: calc(var(--_size-border) * 2);
 	--_size-height: var(--rvt-size-40);
 	--_size-line-gap: var(--rvt-size-4);
-	--_size-pressed: var(--rvt-size-2);
 }
 
 rvt-link[type="action"] {
@@ -40,6 +38,7 @@ a.rvt-button--cta {
 	font: var(--_font);
 	gap: var(--_gap);
 	justify-content: center;
+	min-height: var(--_size-height);
 	padding-block: var(--_padding-block);
 	padding-inline: calc(var(--_padding-block) + var(--_padding-inline-extra));
 	text-decoration: none;
@@ -65,14 +64,16 @@ a.rvt-button--cta {
 
 	&:has(> rvt-sr-only) {
 		--_padding-inline-extra: 0rem;
-	}
-
-	rvt-icon {
-		padding: calc((1lh - var(--rvt-size-16)) / 2);
+		min-width: var(--_size-height);
 	}
 }
 
-rvt-link[type="action"][size="extra-large"] {
+/* v2 only: <rvt-link> does not allow <rvt-icon>. */
+a.rvt-button--cta rvt-icon {
+	padding: calc((1lh - var(--rvt-size-16)) / 2);
+}
+
+rvt-link[type="action"][size="x-large"] {
 	--_size-height: var(--rvt-size-48);
 }
 
@@ -87,18 +88,17 @@ a.rvt-button--cta.rvt-button--small {
 	--_font: var(--rvt-font-14-bold);
 	--_gap: var(--rvt-size-4);
 	--_size-height: var(--rvt-size-24);
-	--_size-pressed: var(--rvt-size-1);
+}
 
-	&:not(.rvt-button--subtle) rvt-icon svg {
-		transform: scale(calc(12 / 16));
-	}
+/* v2 only: <rvt-link> does not allow <rvt-icon>. */
+a.rvt-button--cta.rvt-button--small:not(.rvt-button--subtle) rvt-icon svg {
+	transform: scale(calc(12 / 16));
 }
 
 rvt-link[type="action"][tone="strong"],
 a.rvt-button--cta.rvt-button--strong {
 	--_color-background: var(--rvt-color-theme-background-inverse);
 	--_color-background-hover: var(--rvt-color-theme-background-inverse-strong);
-	--_color-background-pressed: var(--rvt-color-theme-background-inverse-strong);
 	--_color-border: transparent;
 	--_color-text: var(--rvt-color-theme-background);
 	--_color-text-hover: var(--rvt-color-theme-background);
@@ -107,7 +107,6 @@ a.rvt-button--cta.rvt-button--strong {
 rvt-link[type="action"][tone="subtle"],
 a.rvt-button--cta.rvt-button--subtle {
 	--_color-background-hover: transparent;
-	--_color-background-pressed: var(--rvt-color-theme-background-strong);
 	--_color-border: transparent;
 	--_color-border-hover: transparent;
 	--_color-text: var(--rvt-color-theme-text);
@@ -144,8 +143,6 @@ a.rvt-button--cta {
 
 rvt-link[type="action"] a,
 a.rvt-button--cta {
-	justify-content: space-between;
-
 	&[href^="#"] {
 		--_icon: var(--rvt-icon-arrow-down);
 	}
@@ -154,7 +151,7 @@ a.rvt-button--cta {
 		--_icon: var(--rvt-icon-arrow-up-right);
 	}
 
-	&:not(:has(rvt-icon))::after {
+	&::after {
 		background-color: currentColor;
 		clip-path: path(var(--_icon));
 		content: "";
@@ -165,8 +162,13 @@ a.rvt-button--cta {
 	}
 }
 
-rvt-link[type="action"][trait="stretch"],
-rvt-link[type="action"][trait="stretch"] a,
+/* v2 only: <rvt-link> does not allow <rvt-icon>. */
+a.rvt-button--cta:has(rvt-icon)::after {
+	content: none;
+}
+
+rvt-link[type="action"][trait~="stretch"],
+rvt-link[type="action"][trait~="stretch"] a,
 a.rvt-button--cta.rvt-button--full-width {
 	width: 100%;
 }
