@@ -2,13 +2,10 @@
 export const title = "Loader - Button";
 ---
 
-<button
-	aria-busy="true"
-	class="rvt-button rvt-button--loading"
-	disabled
-	type="button"
->
-	<span class="rvt-button__content">Update settings</span>
-	<span class="rvt-loader rvt-loader--xs"></span>
-	<span class="rvt-sr-only">Content loading</span>
-</button>
+<rvt-button>
+	<button aria-busy="true" disabled type="button">
+		Update settings
+		<rvt-loader size="xs"></rvt-loader>
+		<rvt-sr-only>Content loading</rvt-sr-only>
+	</button>
+</rvt-button>

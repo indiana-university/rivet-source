@@ -10,7 +10,9 @@
 		"dev": "pnpm --filter @rivet-iu/sandbox... dev",
 		"lint": "lint-staged",
 		"prepare": "husky",
-		"preview": "pnpm --filter @rivet-iu/sandbox... preview"
+		"preview": "pnpm --filter @rivet-iu/sandbox... preview",
+		"publish:local": "node scripts/publish-local.js",
+		"test": "pnpm --filter @rivet-iu/core test"
 	},
 	"devEngines": {
 		"runtime": {
@@ -25,11 +27,11 @@
 		}
 	},
 	"devDependencies": {
-		"@changesets/changelog-github": "1.0.1",
-		"@changesets/cli": "3.0.3",
+		"@changesets/changelog-github": "2.0.1",
+		"@changesets/cli": "3.2.0",
 		"husky": "9.1.7",
-		"lint-staged": "17.6.0",
-		"prettier": "3.9.10",
-		"prettier-plugin-astro": "1.1.1"
+		"lint-staged": "17.7.0",
+		"prettier": "3.10.3",
+		"prettier-plugin-astro": "1.1.2"
 	}
 }

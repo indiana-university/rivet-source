@@ -24,7 +24,9 @@ const dialogDescriptionId = `dialog-description-${createId()}`;
 		aria-label={`Dialog (${Astro.props.label})`}
 		class="rvt-dialog__header"
 	>
-		<h1 class="rvt-dialog__title" id={dialogTitleId}>New version available</h1>
+		<h1 class="rvt-dialog__title" id={dialogTitleId}>
+			New version available
+		</h1>
 	</header>
 	<div class="rvt-dialog__body">
 		<p class="rvt-m-all-none" id={dialogDescriptionId}>
@@ -33,21 +35,11 @@ const dialogDescriptionId = `dialog-description-${createId()}`;
 		</p>
 	</div>
 	<button
-		class="rvt-button rvt-button--subtle rvt-dialog__close"
+		class="rvt-dialog__close"
 		data-rvt-dialog-close={dialogId}
 		type="button"
 	>
-		<span class="rvt-sr-only">Close</span>
-		<svg
-			aria-hidden="true"
-			height="16"
-			viewBox="0 0 16 16"
-			width="16"
-			xmlns="http://www.w3.org/2000/svg"
-		>
-			<path
-				d="M9.41,8l5.29-5.29a1,1,0,0,0-1.41-1.41L8,6.59,2.71,1.29A1,1,0,0,0,1.29,2.71L6.59,8,1.29,13.29a1,1,0,1,0,1.41,1.41L8,9.41l5.29,5.29a1,1,0,0,0,1.41-1.41Z"
-				fill="currentColor"></path>
-		</svg>
+		<rvt-icon name="close"></rvt-icon>
+		<rvt-sr-only>Close</rvt-sr-only>
 	</button>
 </div>

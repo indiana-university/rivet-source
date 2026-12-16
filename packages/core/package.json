@@ -1,6 +1,6 @@
 {
 	"name": "@rivet-iu/core",
-	"version": "3.0.0-alpha.12",
+	"version": "3.0.0-alpha.13",
 	"description": "Rivet Design System for Indiana University",
 	"publishConfig": {
 		"access": "public"
@@ -24,11 +24,14 @@
 		".": "./dist/rivet.js",
 		"./package.json": "./package.json",
 		"./dist/*": "./dist/*",
+		"./lib/*": "./lib/*",
 		"./src/*": "./src/*"
 	},
 	"files": [
 		"dist",
-		"src"
+		"lib",
+		"src",
+		"vite.config.js"
 	],
 	"scripts": {
 		"prebuild": "pnpm test",
@@ -40,19 +43,19 @@
 		"test:watch": "vitest"
 	},
 	"devDependencies": {
-		"@laynezh/vite-plugin-lib-assets": "2.2.0",
 		"html-validate": "catalog:",
-		"sass": "1.105.1",
-		"vite": "8.3.4",
-		"vite-plugin-banner": "0.8.1",
-		"vitest": "5.0.4"
+		"vitest": "5.1.2"
 	},
 	"dependencies": {
-		"@fontsource-variable/crimson-pro": "5.3.0",
-		"@fontsource-variable/roboto-flex": "5.3.0",
-		"@fontsource-variable/roboto-mono": "5.3.0",
+		"@fontsource-variable/crimson-pro": "5.3.1",
+		"@fontsource-variable/roboto-flex": "5.3.2",
+		"@fontsource-variable/roboto-mono": "5.3.1",
+		"@laynezh/vite-plugin-lib-assets": "2.2.0",
 		"@oddbird/css-anchor-positioning": "0.10.2",
 		"@rivet-iu/tokens": "workspace:*",
+		"sass": "1.109.0",
+		"vite": "8.4.4",
+		"vite-plugin-banner": "0.8.1",
 		"wicked-elements": "3.1.2"
 	}
 }

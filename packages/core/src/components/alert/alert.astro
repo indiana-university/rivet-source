@@ -18,25 +18,25 @@ const errorAlertTitleId = `error-alert-title-${createId()}`;
 		data-rvt-alert="info"
 		role="alert"
 	>
-		<div class="rvt-alert__title" id={defaultAlertTitleId}>Please note</div>
+		<div class="rvt-alert__title" id={defaultAlertTitleId}>
+			Please note
+		</div>
 		<div class="rvt-alert__content">
 			<p>
-				Use the default alert to <a href="#">add inline notes</a> to text content.
+				Use the default alert to <a href="#">add inline notes</a> to text
+				content.
 			</p>
 			<div class="rvt-button-group">
-				<button
-					class="rvt-button rvt-button--medium rvt-button--strong"
-					type="button"
-				>
-					Okay
-				</button>
-				<button class="rvt-button rvt-button--medium" type="button">
-					Dismiss
-				</button>
+				<rvt-button size="medium" tone="strong">
+					<button type="button">Okay</button>
+				</rvt-button>
+				<rvt-button size="medium">
+					<button type="button">Dismiss</button>
+				</rvt-button>
 			</div>
 		</div>
 		<button class="rvt-alert__dismiss" data-rvt-alert-close type="button">
-			<span class="rvt-sr-only">Dismiss this alert</span>
+			<rvt-sr-only>Dismiss this alert</rvt-sr-only>
 		</button>
 	</div>
 
@@ -64,19 +64,16 @@ const errorAlertTitleId = `error-alert-title-${createId()}`;
 				<li>Architecto obcaecati vero!</li>
 			</ul>
 			<div class="rvt-button-group">
-				<button
-					class="rvt-button rvt-button--medium rvt-button--strong"
-					type="button"
-				>
-					Okay
-				</button>
-				<button class="rvt-button rvt-button--medium" type="button">
-					Dismiss
-				</button>
+				<rvt-button size="medium" tone="strong">
+					<button type="button">Okay</button>
+				</rvt-button>
+				<rvt-button size="medium">
+					<button type="button">Dismiss</button>
+				</rvt-button>
 			</div>
 		</div>
 		<button class="rvt-alert__dismiss" data-rvt-alert-close type="button">
-			<span class="rvt-sr-only">Dismiss this alert</span>
+			<rvt-sr-only>Dismiss this alert</rvt-sr-only>
 		</button>
 	</div>
 
@@ -87,26 +84,25 @@ const errorAlertTitleId = `error-alert-title-${createId()}`;
 		data-rvt-alert="success"
 		role="alert"
 	>
-		<div class="rvt-alert__title" id={successAlertTitleId}>Thank you!</div>
+		<div class="rvt-alert__title" id={successAlertTitleId}>
+			Thank you!
+		</div>
 		<div class="rvt-alert__content">
 			<p>
 				We have <a href="#">received your application</a>. Check your email in a
 				few weeks to find out if you've been admitted.
 			</p>
 			<div class="rvt-button-group">
-				<button
-					class="rvt-button rvt-button--medium rvt-button--strong"
-					type="button"
-				>
-					Okay
-				</button>
-				<button class="rvt-button rvt-button--medium" type="button">
-					Dismiss
-				</button>
+				<rvt-button size="medium" tone="strong">
+					<button type="button">Okay</button>
+				</rvt-button>
+				<rvt-button size="medium">
+					<button type="button">Dismiss</button>
+				</rvt-button>
 			</div>
 		</div>
 		<button class="rvt-alert__dismiss" data-rvt-alert-close type="button">
-			<span class="rvt-sr-only">Dismiss this alert</span>
+			<rvt-sr-only>Dismiss this alert</rvt-sr-only>
 		</button>
 	</div>
 
@@ -117,26 +113,25 @@ const errorAlertTitleId = `error-alert-title-${createId()}`;
 		data-rvt-alert="warning"
 		role="alert"
 	>
-		<div class="rvt-alert__title" id={warningAlertTitleId}>Unsaved Changes</div>
+		<div class="rvt-alert__title" id={warningAlertTitleId}>
+			Unsaved Changes
+		</div>
 		<div class="rvt-alert__content">
 			<p>
 				Your changes have <a href="#">not been saved</a>. To save your changes,
 				click 'Save my changes' or click Cancel' to exit without saving.
 			</p>
 			<div class="rvt-button-group">
-				<button
-					class="rvt-button rvt-button--medium rvt-button--strong"
-					type="button"
-				>
-					Okay
-				</button>
-				<button class="rvt-button rvt-button--medium" type="button">
-					Dismiss
-				</button>
+				<rvt-button size="medium" tone="strong">
+					<button type="button">Okay</button>
+				</rvt-button>
+				<rvt-button size="medium">
+					<button type="button">Dismiss</button>
+				</rvt-button>
 			</div>
 		</div>
 		<button class="rvt-alert__dismiss" data-rvt-alert-close type="button">
-			<span class="rvt-sr-only">Dismiss this alert</span>
+			<rvt-sr-only>Dismiss this alert</rvt-sr-only>
 		</button>
 	</div>
 
@@ -156,19 +151,16 @@ const errorAlertTitleId = `error-alert-title-${createId()}`;
 				<a href="#">check your entries</a> and try again.
 			</p>
 			<div class="rvt-button-group">
-				<button
-					class="rvt-button rvt-button--medium rvt-button--strong"
-					type="button"
-				>
-					Okay
-				</button>
-				<button class="rvt-button rvt-button--medium" type="button">
-					Dismiss
-				</button>
+				<rvt-button size="medium" tone="strong">
+					<button type="button">Okay</button>
+				</rvt-button>
+				<rvt-button size="medium">
+					<button type="button">Dismiss</button>
+				</rvt-button>
 			</div>
 		</div>
 		<button class="rvt-alert__dismiss" data-rvt-alert-close type="button">
-			<span class="rvt-sr-only">Dismiss this alert</span>
+			<rvt-sr-only>Dismiss this alert</rvt-sr-only>
 		</button>
 	</div>
 </div>

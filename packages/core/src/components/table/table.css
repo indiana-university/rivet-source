@@ -1,0 +1,161 @@
+/*
+ * Copyright (C) 2018 The Trustees of Indiana University
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+rvt-table {
+	display: block;
+}
+
+table,
+.rvt-table {
+	border: var(--rvt-border);
+	border-collapse: collapse;
+	border-spacing: 0;
+	text-align: left;
+	width: 100%;
+
+	& caption {
+		font: var(--rvt-font-20-bold);
+		margin-block-end: var(--rvt-spacing-sm);
+		text-align: left;
+	}
+}
+
+tr th {
+	color: var(--rvt-color-theme-text-strong);
+	font: var(--rvt-font-16-bold);
+}
+
+thead {
+	background-color: var(--rvt-color-theme-background-strong);
+
+	& tr th {
+		color: var(--rvt-color-theme-text);
+		font: var(--rvt-font-14-bold);
+		padding-block: var(--rvt-spacing-sm);
+		padding-inline: var(--rvt-spacing-md);
+	}
+}
+
+tr {
+	border-bottom: var(--rvt-border);
+}
+
+tbody tr :is(td, th) {
+	padding: var(--rvt-spacing-md);
+}
+
+/* Header and border treatment */
+
+rvt-table[tone="subtle"] thead,
+.rvt-table-plain thead {
+	background-color: transparent;
+	border-bottom: none;
+
+	& th {
+		color: inherit;
+	}
+}
+
+rvt-table[tone="strong"] thead {
+	background-color: var(--rvt-color-theme-accent);
+
+	& th {
+		color: var(--rvt-color-theme-background);
+	}
+}
+
+rvt-table[tone="subtle"] table,
+.rvt-table-plain {
+	border: none;
+
+	& tr {
+		border-bottom: none;
+	}
+}
+
+rvt-table[trait~="cells"] table,
+.rvt-table-cells {
+	border-top: var(--rvt-border);
+
+	& tr :is(td, th) {
+		border-right: var(--rvt-border);
+
+		&:first-child {
+			border-left: var(--rvt-color-theme-ui);
+		}
+	}
+}
+
+/* Row striping */
+
+rvt-table[trait~="striped"] tr:nth-child(even),
+.rvt-table-stripes tr:nth-child(even) {
+	background-color: var(--rvt-color-theme-background-light);
+}
+
+/* Cell spacing */
+
+rvt-table[spacing="compact"] tr :is(th, td),
+.rvt-table-compact tr :is(th, td) {
+	padding: var(--rvt-size-8);
+}
+
+/**
+ * Adapted from Adrian Roselli's "Under-Engineered Responsive Tables"
+ * https://adrianroselli.com/2020/11/under-engineered-responsive-tables.html
+ */
+section[rvt-table-responsive],
+.rvt-table-responsive[role="region"][tabindex] {
+	/* stylelint-disable */
+	background:
+		linear-gradient(
+			to right,
+			var(--rvt-color-theme-background) 30%,
+			var(--rvt-color-shadow-ultra-light)
+		),
+		linear-gradient(
+				to right,
+				var(--rvt-color-shadow-ultra-light),
+				var(--rvt-color-theme-background) 70%
+			)
+			0 100%,
+		radial-gradient(
+			farthest-side at 0% 50%,
+			var(--rvt-color-shadow-main),
+			var(--rvt-color-shadow-ultra-light)
+		),
+		radial-gradient(
+				farthest-side at 100% 50%,
+				var(--rvt-color-shadow-main),
+				var(--rvt-color-shadow-ultra-light)
+			)
+			0 100%;
+	background-attachment: local, local, scroll, scroll;
+	background-color: var(--rvt-color-theme-background);
+	background-position:
+		0 0,
+		100%,
+		0 0,
+		100%;
+	background-repeat: no-repeat;
+	background-size:
+		var(--rvt-size-40) 100%,
+		var(--rvt-size-40) 100%,
+		var(--rvt-size-14) 100%,
+		var(--rvt-size-14) 100%;
+	/* stylelint-enable */
+	border: var(--rvt-border);
+	border-radius: var(--rvt-spacing-xs);
+	overflow: auto;
+}
+
+/* Matches $breakpoint-md; media queries cannot reference custom properties. */
+@media screen and (min-width: 800px) {
+	section[rvt-table-responsive],
+	.rvt-table-responsive[role="region"][tabindex] {
+		border: none;
+		border-radius: 0;
+	}
+}

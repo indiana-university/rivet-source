@@ -21,13 +21,16 @@
 				"$value": "#E0E0E0"
 			},
 			"extra-light": {
-				"$value": "#EEEEF0"
+				"$value": "#F7F7F8"
 			},
 			"ultra-light": {
 				"$value": "#FFFFFF"
 			}
 		},
 		"brand": {
+			"ultra-dark": {
+				"$value": "#420505"
+			},
 			"extra-dark": {
 				"$value": "#510606"
 			},
@@ -41,7 +44,7 @@
 				"$value": "#DB6B57"
 			},
 			"light": {
-				"$value": "#EFDFC8"
+				"$value": "#EDDDC4"
 			},
 			"extra-light": {
 				"$value": "#FAF6EF"

@@ -1,0 +1,258 @@
+/*
+ * Copyright (C) 2018 The Trustees of Indiana University
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+rvt-link[type="action"],
+a.rvt-button--cta {
+	--_color-border: var(--rvt-color-theme-text-strong);
+	--_color-border-hover: var(--rvt-color-theme-background-inverse-strong);
+	--_color-background: transparent;
+	--_color-background-hover: transparent;
+	--_color-text: var(--rvt-color-theme-text-strong);
+	--_color-text-hover: var(--rvt-color-theme-background-inverse-strong);
+	--_font: var(--rvt-font-16-bold);
+	--_gap: var(--rvt-size-8);
+	--_padding-block: calc(var(--_padding-block-total) / 2);
+	--_padding-block-total: calc(
+		var(--_size-height) - 1lh - var(--_size-border-total)
+	);
+	--_padding-inline-extra: var(--rvt-size-6);
+	--_size-border: var(--rvt-size-1);
+	--_size-border-total: calc(var(--_size-border) * 2);
+	--_size-height: var(--rvt-size-40);
+	--_size-line-gap: var(--rvt-size-4);
+}
+
+rvt-link[type="action"] {
+	display: inline-flex;
+}
+
+rvt-link[type="action"] a,
+a.rvt-button--cta {
+	align-items: center;
+	background: var(--_color-background);
+	border: var(--_size-border) solid var(--_color-border);
+	cursor: pointer;
+	display: inline-flex;
+	font: var(--_font);
+	gap: var(--_gap);
+	justify-content: center;
+	min-height: var(--_size-height);
+	padding-block: var(--_padding-block);
+	padding-inline: calc(var(--_padding-block) + var(--_padding-inline-extra));
+	text-decoration: none;
+
+	&,
+	&:visited {
+		color: var(--_color-text);
+	}
+
+	&:hover,
+	&:visited:hover {
+		background-color: var(--_color-background-hover);
+		border-color: var(--_color-border-hover);
+		color: var(--_color-text-hover);
+	}
+
+	&:not([href]) {
+		--_color-background-hover: var(--_color-background);
+		--_color-text-hover: var(--_color-text);
+		cursor: not-allowed;
+		opacity: 0.4;
+	}
+
+	&:has(> rvt-sr-only) {
+		--_padding-inline-extra: 0rem;
+		min-width: var(--_size-height);
+	}
+}
+
+/* v2 only: <rvt-link> does not allow <rvt-icon>. */
+a.rvt-button--cta rvt-icon {
+	padding: calc((1lh - var(--rvt-size-16)) / 2);
+}
+
+rvt-link[type="action"][size="x-large"] {
+	--_size-height: var(--rvt-size-48);
+}
+
+rvt-link[type="action"][size="medium"],
+a.rvt-button--cta.rvt-button--medium {
+	--_font: var(--rvt-font-14-bold);
+	--_size-height: var(--rvt-size-32);
+}
+
+rvt-link[type="action"][size="small"],
+a.rvt-button--cta.rvt-button--small {
+	--_font: var(--rvt-font-14-bold);
+	--_gap: var(--rvt-size-4);
+	--_size-height: var(--rvt-size-24);
+}
+
+/* v2 only: <rvt-link> does not allow <rvt-icon>. */
+a.rvt-button--cta.rvt-button--small:not(.rvt-button--subtle) rvt-icon svg {
+	transform: scale(calc(12 / 16));
+}
+
+rvt-link[type="action"][tone="strong"],
+a.rvt-button--cta.rvt-button--strong {
+	--_color-background: var(--rvt-color-theme-background-inverse);
+	--_color-background-hover: var(--rvt-color-theme-background-inverse-strong);
+	--_color-border: transparent;
+	--_color-text: var(--rvt-color-theme-background);
+	--_color-text-hover: var(--rvt-color-theme-background);
+}
+
+rvt-link[type="action"][tone="subtle"],
+a.rvt-button--cta.rvt-button--subtle {
+	--_color-background-hover: transparent;
+	--_color-border: transparent;
+	--_color-border-hover: transparent;
+	--_color-text: var(--rvt-color-theme-text);
+	--_color-text-hover: var(--rvt-color-theme-background-inverse-strong);
+}
+
+rvt-link[type="action"],
+a.rvt-button--cta {
+	--_color-background-hover: transparent;
+	--_color-border: var(--rvt-color-theme-accent);
+	--_color-border-hover: var(--rvt-color-theme-accent-strong);
+	--_color-text: var(--rvt-color-theme-accent);
+	--_color-text-hover: var(--rvt-color-theme-accent-strong);
+	--_icon: var(--rvt-icon-arrow-right);
+
+	&[tone="strong"],
+	&.rvt-button--strong {
+		--_color-background: var(--rvt-color-theme-accent);
+		--_color-background-hover: var(--rvt-color-theme-accent-strong);
+		--_color-border: transparent;
+		--_color-text: var(--rvt-color-theme-background);
+		--_color-text-hover: var(--rvt-color-theme-background);
+	}
+
+	&[tone="subtle"],
+	&.rvt-button--subtle {
+		--_color-background-hover: var(--_color-background);
+		--_color-border: var(--_color-background);
+		--_color-border-hover: var(--_color-background);
+		--_color-text: var(--rvt-color-theme-accent);
+		--_color-text-hover: var(--rvt-color-theme-accent-strong);
+	}
+}
+
+rvt-link[type="action"] a,
+a.rvt-button--cta {
+	&[href^="#"] {
+		--_icon: var(--rvt-icon-arrow-down);
+	}
+
+	&[href^="http"] {
+		--_icon: var(--rvt-icon-arrow-up-right);
+	}
+
+	&::after {
+		background-color: currentColor;
+		clip-path: path(var(--_icon));
+		content: "";
+		display: block;
+		flex-shrink: 0;
+		height: var(--rvt-size-16);
+		width: var(--rvt-size-16);
+	}
+}
+
+/* v2 only: <rvt-link> does not allow <rvt-icon>. */
+a.rvt-button--cta:has(rvt-icon)::after {
+	content: none;
+}
+
+rvt-link[type="action"][trait~="stretch"],
+rvt-link[type="action"][trait~="stretch"] a,
+a.rvt-button--cta.rvt-button--full-width {
+	width: 100%;
+}
+
+rvt-link[type="skip"] a,
+.rvt-skip-link {
+	background-color: var(--rvt-color-theme-background);
+	padding: var(--rvt-size-8);
+	position: fixed;
+	top: calc(var(--rvt-size-infinite) * -1);
+	z-index: var(--rvt-z-index-1000);
+
+	&:focus {
+		top: 0;
+	}
+}
+
+rvt-link[type="social"] a,
+.rvt-social-link {
+	align-items: center;
+	border: var(--rvt-size-1) solid currentColor;
+	color: var(--rvt-color-theme-accent);
+	display: flex;
+	height: var(--rvt-size-24);
+	justify-content: center;
+	width: var(--rvt-size-24);
+
+	&:hover {
+		color: var(--rvt-color-theme-accent-strong);
+	}
+
+	&::before {
+		--_size: var(--rvt-size-16);
+		--_scale: calc(var(--rvt-size-12) / var(--_size));
+		background-color: currentColor;
+		clip-path: path(var(--_icon, var(--rvt-icon-link)));
+		content: "";
+		display: block;
+		height: var(--_size);
+		position: absolute;
+		transform: scale(var(--_scale));
+		width: var(--_size);
+	}
+}
+
+rvt-link[type="social"] a[href^="mailto:"] {
+	--_icon: var(--rvt-icon-envelope);
+}
+
+rvt-link[type="social"] a[href^="https://bsky.app"],
+.rvt-social-link.rvt-social-link--bluesky {
+	--_icon: var(--rvt-icon-social-bluesky);
+}
+
+rvt-link[type="social"]
+	a:is([href^="https://www.facebook.com"], [href^="https://fb.me"]),
+.rvt-social-link.rvt-social-link--facebook {
+	--_icon: var(--rvt-icon-social-facebook);
+}
+
+rvt-link[type="social"]
+	a:is([href^="https://www.instagram.com"], [href^="https://instagr.am"]),
+.rvt-social-link.rvt-social-link--instagram {
+	--_icon: var(--rvt-icon-social-instagram);
+}
+
+rvt-link[type="social"]
+	a:is([href^="https://www.linkedin.com"], [href^="https://lnkd.in"]),
+.rvt-social-link.rvt-social-link--linkedin {
+	--_icon: var(--rvt-icon-social-linkedin);
+}
+
+rvt-link[type="social"]
+	a:is([href^="https://www.youtube.com"], [href^="https://youtu.be"]),
+.rvt-social-link.rvt-social-link--youtube {
+	--_icon: var(--rvt-icon-social-youtube);
+}
+
+rvt-link[type="social"]
+	a:is(
+		[href^="https://x.com"],
+		[href^="https://twitter.com"],
+		[href^="https://t.co"]
+	),
+.rvt-social-link.rvt-social-link--x {
+	--_icon: var(--rvt-icon-social-x);
+}

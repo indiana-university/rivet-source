@@ -7,62 +7,54 @@ const { menus = example } = Astro.props;
 ---
 
 <rvt-drilldown>
-	{
-		menus.map((menu: any) => (
-			<div
-				data-rvt-drilldown-menu={menu.id}
-				data-rvt-drilldown-parent={menu.parent?.id}
-			>
-				<header aria-label={`${menu.label} (${Astro.props.label})`}>
-					{menu.parent && (
-						<div class="rvt-button-group">
-							{menu.depth > 1 && (
-								<button
-									class="rvt-button rvt-button--medium"
-									data-rvt-drilldown-open="main"
-									type="button"
-								>
+	{menus.map((menu: any) => (
+		<div
+			data-rvt-drilldown-menu={menu.id}
+			data-rvt-drilldown-parent={menu.parent?.id}
+		>
+			<header aria-label={`${menu.label} (${Astro.props.label})`}>
+				{menu.parent && (
+					<div class="rvt-button-group">
+						{menu.depth > 1 && (
+							<rvt-button size="medium">
+								<button data-rvt-drilldown-open="main" type="button">
 									<rvt-icon name="chevrons-left" />
 									Main
 								</button>
-							)}
-							<button
-								class="rvt-button rvt-button--medium"
-								data-rvt-drilldown-open="parent"
-								type="button"
-							>
-								<rvt-icon name="chevron-left" />
+							</rvt-button>
+						)}
+						<rvt-button size="medium">
+							<button data-rvt-drilldown-open="parent" type="button">
+								<rvt-icon name="chevron-left"></rvt-icon>
 								Back
 							</button>
-						</div>
-					)}
-					<h2>
-						<a href={menu.url}>{menu.label}</a>
-					</h2>
-				</header>
-				<ul>
-					{menu.items.map((item: any) => (
-						<li data-rvt-drilldown-child={item.id}>
-							<a
-								aria-current={item.current ? "page" : null}
-								href={item.url || "#"}
-							>
-								{item.label}
-							</a>
-							{item.hasChildren && (
-								<button
-									class="rvt-button rvt-button--medium rvt-button--icon-only"
-									data-rvt-drilldown-open="child"
-									type="button"
-								>
-									<span class="rvt-sr-only">{`${item.label} menu`}</span>
-									<rvt-icon name="chevron-right" />
+						</rvt-button>
+					</div>
+				)}
+				<h2>
+					<a href={menu.url}>{menu.label}</a>
+				</h2>
+			</header>
+			<ul>
+				{menu.items.map((item: any) => (
+					<li data-rvt-drilldown-child={item.id}>
+						<a
+							aria-current={item.current ? "page" : null}
+							href={item.url || "#"}
+						>
+							{item.label}
+						</a>
+						{item.hasChildren && (
+							<rvt-button size="medium">
+								<button data-rvt-drilldown-open="child" type="button">
+									<rvt-sr-only>{`${item.label} menu`}</rvt-sr-only>
+									<rvt-icon name="chevron-right"></rvt-icon>
 								</button>
-							)}
-						</li>
-					))}
-				</ul>
-			</div>
-		))
-	}
+							</rvt-button>
+						)}
+					</li>
+				))}
+			</ul>
+		</div>
+	))}
 </rvt-drilldown>

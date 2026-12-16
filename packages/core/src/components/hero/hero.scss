@@ -17,10 +17,9 @@
 		display: flex;
 		grid-area: avatar;
 
-		> .rvt-button {
+		> :is(rvt-button, rvt-button-link, .rvt-button) {
 			align-self: flex-end;
 			background-color: var(--rvt-color-theme-background);
-			border-radius: var(--rvt-border-radius-circle);
 			justify-self: flex-end;
 		}
 	}
@@ -41,6 +40,10 @@
 	.rvt-hero__eyebrow {
 		@include eyebrow;
 		font: var(--rvt-font-12-fluid-mono);
+	}
+
+	.rvt-hero__body > rvt-eyebrow,
+	.rvt-hero__eyebrow {
 		grid-area: eyebrow;
 	}
 

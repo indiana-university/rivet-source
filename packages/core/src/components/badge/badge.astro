@@ -3,23 +3,29 @@ export const title = "Badge";
 ---
 
 <div class="rvt-flex rvt-gap-xs">
-	<span class="rvt-badge">Default</span>
-	<span class="rvt-badge rvt-badge--info">Info</span>
-	<span class="rvt-badge rvt-badge--success">
+	<rvt-badge>Normal</rvt-badge>
+	<rvt-badge intent="info">Info</rvt-badge>
+	<rvt-badge intent="success">
 		<rvt-icon name="check"></rvt-icon>
 		Success
-	</span>
-	<span class="rvt-badge rvt-badge--warning">Warning</span>
-	<span class="rvt-badge rvt-badge--danger">Danger</span>
+	</rvt-badge>
+	<rvt-badge intent="warning">Warning</rvt-badge>
+	<rvt-badge intent="danger">Danger</rvt-badge>
 </div>
 
 <div class="rvt-flex rvt-gap-xs rvt-m-top-md">
-	<strong class="rvt-badge">Default</strong>
-	<strong class="rvt-badge rvt-badge--info">Info</strong>
-	<strong class="rvt-badge rvt-badge--success">
+	<rvt-badge tone="strong">Normal</rvt-badge>
+	<rvt-badge intent="info" tone="strong">
+		Info
+	</rvt-badge>
+	<rvt-badge intent="success" tone="strong">
 		<rvt-icon name="check"></rvt-icon>
 		Success
-	</strong>
-	<strong class="rvt-badge rvt-badge--warning">Warning</strong>
-	<strong class="rvt-badge rvt-badge--danger">Danger</strong>
+	</rvt-badge>
+	<rvt-badge intent="warning" tone="strong">
+		Warning
+	</rvt-badge>
+	<rvt-badge intent="danger" tone="strong">
+		Danger
+	</rvt-badge>
 </div>
